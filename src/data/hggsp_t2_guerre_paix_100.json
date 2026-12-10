@@ -1,0 +1,3701 @@
+{
+  "deck_id": "hggsp_t2_guerre_paix_100",
+  "title": "Thème 2 : Faire la guerre, faire la paix (Deck complet 100 cartes)",
+  "subject": "HGGSP",
+  "bac_session": "2027",
+  "gauges": [
+    {
+      "id": "souverainete",
+      "label": "Souveraineté & Puissance",
+      "icon": "shield"
+    },
+    {
+      "id": "cooperation",
+      "label": "Coopération & Droit",
+      "icon": "globe"
+    },
+    {
+      "id": "cohesion",
+      "label": "Opinion & Cohésion",
+      "icon": "users"
+    },
+    {
+      "id": "durabilite",
+      "label": "Ressources & Équilibre",
+      "icon": "scale"
+    }
+  ],
+  "initial_gauges": {
+    "souverainete": 50,
+    "cooperation": 50,
+    "cohesion": 50,
+    "durabilite": 50
+  },
+  "total_cards": 100,
+  "cards": [
+    {
+      "id": "t2_001",
+      "tier": "fondamental",
+      "weight": 10,
+      "speaker": "Conseiller militaire",
+      "prompt": "Une puissance rivale attaque vos comptoirs commerciaux sur trois continents à la fois.",
+      "pedagogy": {
+        "jalon_programme": "Axe 1 : La guerre de Sept Ans (1756-1763)",
+        "notions": [
+          "Guerre interétatique",
+          "Première guerre mondiale avant l'heure",
+          "Enjeux coloniaux"
+        ],
+        "a_retenir_copie": "La guerre de Sept Ans (1756-1763) oppose les grandes monarchies européennes sur plusieurs théâtres (Europe, Amérique du Nord, Inde) mais reste encadrée par des objectifs politiques limités."
+      },
+      "left": {
+        "label": "Engager toutes les flottes pour anéantir l'empire rival",
+        "effects": {
+          "souverainete": 10,
+          "cooperation": -10,
+          "cohesion": -10,
+          "durabilite": 5
+        },
+        "feedback": "Le traité de Paris (1763) redessine la carte coloniale au profit de la Grande-Bretagne, mais ruine les finances des belligérants."
+      },
+      "right": {
+        "label": "Négocier un échange territorial limité pour préserver l'équilibre",
+        "effects": {
+          "souverainete": -5,
+          "cooperation": 10,
+          "cohesion": 5,
+          "durabilite": -5
+        },
+        "feedback": "Logique de l'équilibre européen du XVIIIe siècle : on limite l'extension du conflit pour éviter l'effondrement des États."
+      }
+    },
+    {
+      "id": "t2_002",
+      "tier": "fondamental",
+      "weight": 10,
+      "speaker": "Ministre de la Guerre",
+      "prompt": "Les monarchies voisines se coalisent contre votre révolution. L'armée de métier ne suffit plus.",
+      "pedagogy": {
+        "jalon_programme": "Axe 1 : Les guerres révolutionnaires et napoléoniennes (1792-1815)",
+        "notions": [
+          "Levée en masse",
+          "Nation en armes",
+          "Guerre idéologique"
+        ],
+        "a_retenir_copie": "À partir de 1793, la levée en masse transforme la guerre d'une affaire de rois en une guerre de peuples et d'idéologies, ouvrant la voie à la guerre totale."
+      },
+      "left": {
+        "label": "Décréter la levée en masse et mobiliser toute la nation",
+        "effects": {
+          "souverainete": 15,
+          "cooperation": -15,
+          "cohesion": 10,
+          "durabilite": -10
+        },
+        "feedback": "Victoire de Valmy (1792) et mobilisation totale de l'économie et des citoyens : Clausewitz y voit la naissance de la « guerre absolue »."
+      },
+      "right": {
+        "label": "Limiter la guerre aux frontières avec l'armée régulière",
+        "effects": {
+          "souverainete": -15,
+          "cooperation": 5,
+          "cohesion": -5,
+          "durabilite": 10
+        },
+        "feedback": "Prudence stratégique qui évite d'embraser l'Europe mais expose le régime face aux coalitions étrangères."
+      }
+    },
+    {
+      "id": "t2_003",
+      "tier": "fondamental",
+      "weight": 10,
+      "speaker": "Maréchal d'Empire",
+      "prompt": "Vos armées occupent l'Espagne mais subissent des embuscades quotidiennes de combattants civils.",
+      "pedagogy": {
+        "jalon_programme": "Axe 1 : Les guerres napoléoniennes et la naissance de la guérilla",
+        "notions": [
+          "Guérilla",
+          "Guerre irrégulière",
+          "Résistance nationale"
+        ],
+        "a_retenir_copie": "La guerre d'Espagne (1808-1814) voit apparaître la « guérilla » (« petite guerre »), première remise en cause majeure des armées régulières napoléoniennes."
+      },
+      "left": {
+        "label": "Mener une répression implacable contre les villages",
+        "effects": {
+          "souverainete": 5,
+          "cooperation": -10,
+          "cohesion": -15,
+          "durabilite": 10
+        },
+        "feedback": "L'effet « ulcère espagnol » décrit par Napoléon : la répression nourrit le sentiment national et enlise l'armée régulière."
+      },
+      "right": {
+        "label": "Négocier l'autonomie avec les élites locales",
+        "effects": {
+          "souverainete": -10,
+          "cooperation": 10,
+          "cohesion": 10,
+          "durabilite": -5
+        },
+        "feedback": "Reconnaissance que la victoire militaire sur le champ de bataille ne suffit pas sans légitimité politique."
+      }
+    },
+    {
+      "id": "t2_004",
+      "tier": "fondamental",
+      "weight": 10,
+      "speaker": "Directeur du Renseignement",
+      "prompt": "Une organisation terroriste transnationale frappe vos ambassades puis le cœur de votre capitale.",
+      "pedagogy": {
+        "jalon_programme": "Axe 1 : Al-Qaïda (attentats du 11 septembre 2001)",
+        "notions": [
+          "Terrorisme transnational",
+          "Asymétrie",
+          "Guerre contre le terrorisme"
+        ],
+        "a_retenir_copie": "Le 11 septembre 2001 illustre l'hyperterrorisme déterritorialisé d'Al-Qaïda : un acteur non étatique frappe la première puissance mondiale au cœur de son territoire."
+      },
+      "left": {
+        "label": "Lancer une intervention militaire dans le pays refuge",
+        "effects": {
+          "souverainete": 15,
+          "cooperation": 5,
+          "cohesion": 10,
+          "durabilite": -20
+        },
+        "feedback": "Intervention en Afghanistan (octobre 2001) soutenue par l'ONU, suivie d'un enlisement de vingt ans jusqu'au retrait de 2021."
+      },
+      "right": {
+        "label": "Privilégier la coopération policière et financière internationale",
+        "effects": {
+          "souverainete": -10,
+          "cooperation": 15,
+          "cohesion": -10,
+          "durabilite": 10
+        },
+        "feedback": "Assèchement des réseaux financiers et renseignement ciblé, moins spectaculaire pour l'opinion publique mais durable."
+      }
+    },
+    {
+      "id": "t2_005",
+      "tier": "fondamental",
+      "weight": 10,
+      "speaker": "Analyste Moyen-Orient",
+      "prompt": "Un groupe djihadiste proclame un « califat » à cheval sur deux États affaiblis et collecte des impôts.",
+      "pedagogy": {
+        "jalon_programme": "Axe 1 : Daech (Organisation de l'État islamique)",
+        "notions": [
+          "Hybridation des conflits",
+          "Proto-État",
+          "Propagande numérique"
+        ],
+        "a_retenir_copie": "À la différence d'Al-Qaïda (réseau clandestin), Daech (2014) combine terrorisme international, guérilla, conquête territoriale et administration quasi étatique."
+      },
+      "left": {
+        "label": "Former une coalition aérienne et appuyer des forces locales au sol",
+        "effects": {
+          "souverainete": 5,
+          "cooperation": 15,
+          "cohesion": 5,
+          "durabilite": -15
+        },
+        "feedback": "Stratégie de la coalition internationale (opération Inherent Resolve) qui fait chuter le califat territorial en 2019 sans déploiement massif au sol."
+      },
+      "right": {
+        "label": "Envoyer un corps expéditionnaire terrestre massif",
+        "effects": {
+          "souverainete": 15,
+          "cooperation": -10,
+          "cohesion": -15,
+          "durabilite": 5
+        },
+        "feedback": "Coût humain et financier élevé, avec risque de raviver le rejet des interventions occidentales."
+      }
+    },
+    {
+      "id": "t2_006",
+      "tier": "fondamental",
+      "weight": 10,
+      "speaker": "Plénipotentiaire diplomatique",
+      "prompt": "Après trente ans de guerres de religion dévastatrices, les puissances européennes se réunissent pour négocier.",
+      "pedagogy": {
+        "jalon_programme": "Axe 2 : Les traités de Westphalie (1648)",
+        "notions": [
+          "Ordre westphalien",
+          "Souveraineté étatique",
+          "Non-ingérence"
+        ],
+        "a_retenir_copie": "Signés en 1648 à Münster et Osnabrück, les traités de Westphalie mettent fin à la guerre de Trente Ans et fondent le système international sur la souveraineté des États."
+      },
+      "left": {
+        "label": "Consacrer la souveraineté absolue de chaque État sur son territoire",
+        "effects": {
+          "souverainete": 15,
+          "cooperation": 10,
+          "cohesion": -5,
+          "durabilite": -10
+        },
+        "feedback": "Naissance de l'État-nation souverain : chaque prince choisit la religion de son État (« Cujus regio, ejus religio ») sans ingérence extérieure."
+      },
+      "right": {
+        "label": "Maintenir un droit d'intervention au nom d'une autorité supranationale",
+        "effects": {
+          "souverainete": -15,
+          "cooperation": 10,
+          "cohesion": 5,
+          "durabilite": 5
+        },
+        "feedback": "Maintien d'un principe universel (type Papauté ou Empire) qui prolonge les guerres d'ingérence confessionnelle."
+      }
+    },
+    {
+      "id": "t2_007",
+      "tier": "fondamental",
+      "weight": 10,
+      "speaker": "Secrétaire général de l'ONU",
+      "prompt": "Des massacres ethniques éclatent dans un État souverain qui invoque la non-ingérence.",
+      "pedagogy": {
+        "jalon_programme": "Axe 2 : L'ONU sous Kofi Annan (1997-2006)",
+        "notions": [
+          "Responsabilité de protéger (R2P)",
+          "Sécurité humaine",
+          "Ingérence humanitaire"
+        ],
+        "a_retenir_copie": "Après les échecs du Rwanda (1994) et de Srebrenica (1995), Kofi Annan fait adopter la « Responsabilité de protéger » (2005), nuançant la souveraineté westphalienne."
+      },
+      "left": {
+        "label": "Invoquer la Responsabilité de protéger pour autoriser une intervention",
+        "effects": {
+          "souverainete": -10,
+          "cooperation": 15,
+          "cohesion": 10,
+          "durabilite": -10
+        },
+        "feedback": "Évolution majeure du droit international : la souveraineté implique le devoir de protéger sa population, sinon la communauté internationale peut agir."
+      },
+      "right": {
+        "label": "Respecter strictement l'article 2 de la Charte sur la non-ingérence",
+        "effects": {
+          "souverainete": 15,
+          "cooperation": -15,
+          "cohesion": -10,
+          "durabilite": 10
+        },
+        "feedback": "Préservation de l'ordre westphalien au prix de l'impuissance face aux crimes de masse."
+      }
+    },
+    {
+      "id": "t2_008",
+      "tier": "fondamental",
+      "weight": 10,
+      "speaker": "Conseiller onusien",
+      "prompt": "Pour réformer l'ONU après la Guerre froide, vous souhaitez associer les entreprises et ONG aux objectifs mondiaux.",
+      "pedagogy": {
+        "jalon_programme": "Axe 2 : L'ONU sous Kofi Annan — La paix par le développement",
+        "notions": [
+          "Gouvernance mondiale",
+          "Objectifs du Millénaire",
+          "Paix positive"
+        ],
+        "a_retenir_copie": "Sous Kofi Annan (Prix Nobel de la paix 2001), l'ONU élargit la construction de la paix à la lutte contre la pauvreté (OMD en 2000) et au Pacte mondial."
+      },
+      "left": {
+        "label": "Lancer les Objectifs du Millénaire pour le développement",
+        "effects": {
+          "souverainete": -5,
+          "cooperation": 15,
+          "cohesion": 10,
+          "durabilite": -15
+        },
+        "feedback": "Vision globale reliant paix durable et développement humain, mais dépendante des financements volontaires des États."
+      },
+      "right": {
+        "label": "Recentrer l'ONU uniquement sur le maintien de la paix militaire",
+        "effects": {
+          "souverainete": 10,
+          "cooperation": -10,
+          "cohesion": -10,
+          "durabilite": 10
+        },
+        "feedback": "Approche minimaliste qui traite les symptômes des conflits sans agir sur leurs causes économiques et sociales."
+      }
+    },
+    {
+      "id": "t2_009",
+      "tier": "fondamental",
+      "weight": 10,
+      "speaker": "Envoyé au Moyen-Orient",
+      "prompt": "Au lendemain de la guerre des Six Jours (1967), l'occupation de nouveaux territoires bloque tout dialogue.",
+      "pedagogy": {
+        "jalon_programme": "Objet conclusif : Le Moyen-Orient — Les conflits israélo-arabes",
+        "notions": [
+          "Résolution 242 de l'ONU",
+          "Territoires occupés",
+          "Guerre éclair"
+        ],
+        "a_retenir_copie": "La résolution 242 du Conseil de sécurité (novembre 1967) pose le principe « la terre contre la paix », base théorique des négociations ultérieures."
+      },
+      "left": {
+        "label": "Promouvoir l'échange des territoires conquis contre la reconnaissance mutuelle",
+        "effects": {
+          "souverainete": -5,
+          "cooperation": 15,
+          "cohesion": -5,
+          "durabilite": 0
+        },
+        "feedback": "Logique de la résolution 242, qui aboutira plus tard aux accords de Camp David (1978) entre l'Égypte et Israël."
+      },
+      "right": {
+        "label": "Accepter le statu quo territorial au nom de la sécurité",
+        "effects": {
+          "souverainete": 15,
+          "cooperation": -15,
+          "cohesion": 5,
+          "durabilite": -5
+        },
+        "feedback": "Le gel diplomatique prépare la guerre du Kippour (1973) et l'essor de la question palestinienne."
+      }
+    },
+    {
+      "id": "t2_010",
+      "tier": "fondamental",
+      "weight": 10,
+      "speaker": "Diplomate américain",
+      "prompt": "En 1978, l'Égypte et Israël acceptent de négocier en secret à Camp David sous votre médiation.",
+      "pedagogy": {
+        "jalon_programme": "Objet conclusif : Le Moyen-Orient — Des accords de Camp David (1978) aux accords d'Oslo (1993)",
+        "notions": [
+          "Médiation",
+          "Paix bilatérale",
+          "Question palestinienne"
+        ],
+        "a_retenir_copie": "Les accords de Camp David (1978) aboutissent au premier traité de paix entre Israël et un pays arabe (1979), mais laissent en suspens la question palestinienne."
+      },
+      "left": {
+        "label": "Conclure une paix bilatérale immédiate Égypte-Israël",
+        "effects": {
+          "souverainete": 5,
+          "cooperation": 15,
+          "cohesion": -10,
+          "durabilite": -5
+        },
+        "feedback": "Succès diplomatique majeur (restitution du Sinaï), mais isolement de l'Égypte dans le monde arabe et assassinat d'Anouar el-Sadate en 1981."
+      },
+      "right": {
+        "label": "Exiger un règlement global incluant immédiatement tous les acteurs",
+        "effects": {
+          "souverainete": -5,
+          "cooperation": -10,
+          "cohesion": 10,
+          "durabilite": 5
+        },
+        "feedback": "Ambition maximale qui risque de faire échouer toute avancée concrète face aux blocages régionaux."
+      }
+    },
+    {
+      "id": "t2_011",
+      "tier": "fondamental",
+      "weight": 10,
+      "speaker": "Médiateur norvégien",
+      "prompt": "Après la première Intifada, Israéliens et Palestiniens ouvrent des négociations directes secrètes.",
+      "pedagogy": {
+        "jalon_programme": "Objet conclusif : Les accords d'Oslo (1993)",
+        "notions": [
+          "Reconnaissance mutuelle",
+          "Autorité palestinienne",
+          "Solution à deux États"
+        ],
+        "a_retenir_copie": "Signés à Washington en septembre 1993, les accords d'Oslo instaurent une reconnaissance mutuelle et créent l'Autorité palestinienne, mais échouent sur le statut final (Jérusalem, colonies, réfugiés)."
+      },
+      "left": {
+        "label": "Procéder par étapes en reportant les sujets les plus sensibles",
+        "effects": {
+          "souverainete": -5,
+          "cooperation": 15,
+          "cohesion": 5,
+          "durabilite": -10
+        },
+        "feedback": "Dynamique historique d'Oslo : espoir initial, mais fragilisé par la poursuite de la colonisation, les attentats et l'assassinat d'Yitzhak Rabin (1995)."
+      },
+      "right": {
+        "label": "Imposer un calendrier contraignant sur Jérusalem dès le départ",
+        "effects": {
+          "souverainete": 5,
+          "cooperation": -15,
+          "cohesion": -5,
+          "durabilite": 10
+        },
+        "feedback": "Blocage immédiat des négociations face aux lignes rouges des deux opinions publiques."
+      }
+    },
+    {
+      "id": "t2_012",
+      "tier": "fondamental",
+      "weight": 10,
+      "speaker": "Ambassadeur à l'ONU",
+      "prompt": "En août 1990, l'Irak de Saddam Hussein envahit et annexe le Koweït, riche en pétrole.",
+      "pedagogy": {
+        "jalon_programme": "Objet conclusif : Les deux guerres du Golfe (1991 et 2003)",
+        "notions": [
+          "Sécurité collective",
+          "Nouvel ordre mondial",
+          "Coalition sous mandat ONU"
+        ],
+        "a_retenir_copie": "La guerre du Golfe de 1991 illustre le fonctionnement idéal de la sécurité collective : une coalition de 35 États menée par les États-Unis libère le Koweït sous mandat de l'ONU."
+      },
+      "left": {
+        "label": "Bâtir une large coalition internationale avec mandat de l'ONU",
+        "effects": {
+          "souverainete": 5,
+          "cooperation": 20,
+          "cohesion": 5,
+          "durabilite": -20
+        },
+        "feedback": "Opération Tempête du Désert (1991) : légitimité internationale maximale grâce à la coopération russo-américaine post-Guerre froide."
+      },
+      "right": {
+        "label": "Se contenter de sanctions économiques sans intervention armée",
+        "effects": {
+          "souverainete": -10,
+          "cooperation": -10,
+          "cohesion": 5,
+          "durabilite": 15
+        },
+        "feedback": "Préservation des ressources mais entérinement de l'annexion d'un État membre de l'ONU par la force."
+      }
+    },
+    {
+      "id": "t2_013",
+      "tier": "fondamental",
+      "weight": 10,
+      "speaker": "Secrétaire à la Défense",
+      "prompt": "En 2003, vous soupçonnez l'Irak de détenir des armes de destruction massive, mais l'ONU refuse son mandat.",
+      "pedagogy": {
+        "jalon_programme": "Objet conclusif : La guerre d'Irak de 2003 (unilatéralisme américain)",
+        "notions": [
+          "Unilatéralisme",
+          "Guerre préventive",
+          "Crise du multilatéralisme"
+        ],
+        "a_retenir_copie": "Contrairement à 1991, l'invasion de l'Irak en 2003 par les États-Unis s'effectue sans mandat de l'ONU (veto français annoncé), fracture le camp occidental et déstabilise durablement le Moyen-Orient."
+      },
+      "left": {
+        "label": "Intervenir unilatéralement au nom de la « guerre préventive »",
+        "effects": {
+          "souverainete": 15,
+          "cooperation": -25,
+          "cohesion": 5,
+          "durabilite": 5
+        },
+        "feedback": "Chute de Saddam Hussein mais absence d'armes de destruction massive, chaos confessionnel et essor du terrorisme en Irak."
+      },
+      "right": {
+        "label": "Poursuivre les inspections de l'ONU sous pression militaire",
+        "effects": {
+          "souverainete": -10,
+          "cooperation": 15,
+          "cohesion": 5,
+          "durabilite": -5
+        },
+        "feedback": "Position défendue par la France (discours de Dominique de Villepin à l'ONU en février 2003) : préservation du droit international."
+      }
+    },
+    {
+      "id": "t2_014",
+      "tier": "fondamental",
+      "weight": 10,
+      "speaker": "Conseiller diplomatique",
+      "prompt": "Un traité de paix doit être signé : faut-il juger les dirigeants vaincus ou prononcer une amnistie générale ?",
+      "pedagogy": {
+        "jalon_programme": "Axe 2 : Justice pénale internationale et construction de la paix",
+        "notions": [
+          "Cour pénale internationale (CPI)",
+          "Justice transitionnelle",
+          "Impunité"
+        ],
+        "a_retenir_copie": "Depuis Nuremberg (1945) et la création de la CPI (Statut de Rome, 1998), la paix durable repose sur le jugement des crimes de guerre et crimes contre l'humanité."
+      },
+      "left": {
+        "label": "Poursuivre les responsables devant la justice pénale internationale",
+        "effects": {
+          "souverainete": -10,
+          "cooperation": 15,
+          "cohesion": 10,
+          "durabilite": -10
+        },
+        "feedback": "Lutte contre l'impunité (ex. : TPIY pour l'ex-Yougoslavie), même si cela peut retarder la reddition des dirigeants."
+      },
+      "right": {
+        "label": "Accorder l'amnistie pour obtenir un cessez-le-feu immédiat",
+        "effects": {
+          "souverainete": 10,
+          "cooperation": -10,
+          "cohesion": -15,
+          "durabilite": 15
+        },
+        "feedback": "Arrêt rapide des combats (paix négative) au risque d'alimenter un désir de vengeance chez les victimes."
+      }
+    },
+    {
+      "id": "t2_015",
+      "tier": "fondamental",
+      "weight": 10,
+      "speaker": "Général commandant les Casques bleus",
+      "prompt": "Des civils sont menacés dans une zone tampon mais votre mandat ONU n'autorise le tir qu'en légitime défense.",
+      "pedagogy": {
+        "jalon_programme": "Axe 2 : Les opérations de maintien de la paix (OMP) de l'ONU",
+        "notions": [
+          "Chapitre VI vs Chapitre VII de la Charte",
+          "Casques bleus",
+          "Imposition de la paix"
+        ],
+        "a_retenir_copie": "L'ONU distingue le maintien de la paix traditionnel (interposition avec accord des parties) de l'imposition de la paix (usage de la force sous Chapitre VII)."
+      },
+      "left": {
+        "label": "Demander un mandat robuste (Chapitre VII) pour protéger les civils",
+        "effects": {
+          "souverainete": -5,
+          "cooperation": 10,
+          "cohesion": 15,
+          "durabilite": -15
+        },
+        "feedback": "Évolution des OMP depuis les années 1990 (ex. : MONUSCO en RDC) : les Casques bleus deviennent parfois parties prenantes au conflit."
+      },
+      "right": {
+        "label": "Rester strictement dans un rôle d'observation neutre",
+        "effects": {
+          "souverainete": 5,
+          "cooperation": -10,
+          "cohesion": -15,
+          "durabilite": 15
+        },
+        "feedback": "Limites dramatiques du maintien de la paix passif illustrées lors du génocide des Tutsi au Rwanda (1994)."
+      }
+    },
+    {
+      "id": "t2_016",
+      "tier": "fondamental",
+      "weight": 10,
+      "speaker": "Ministre des Armées",
+      "prompt": "Un adversaire utilise des drones low-cost et de la désinformation sur les réseaux sociaux sans déclarer la guerre.",
+      "pedagogy": {
+        "jalon_programme": "Axe 1 : Les nouvelles formes de conflictualité",
+        "notions": [
+          "Guerre hybride",
+          "Zone grise",
+          "Guerre informationnelle"
+        ],
+        "a_retenir_copie": "La guerre hybride combine moyens conventionnels, irréguliers, cyber et manipulation de l'information sous le seuil de la guerre ouverte."
+      },
+      "left": {
+        "label": "Investir massivement dans la cyberdéfense et la lutte anti-drones",
+        "effects": {
+          "souverainete": 15,
+          "cooperation": 0,
+          "cohesion": 5,
+          "durabilite": -15
+        },
+        "feedback": "Adaptation technologique des armées contemporaines aux menaces asymétriques à bas coût."
+      },
+      "right": {
+        "label": "Exposer publiquement les preuves devant les instances internationales",
+        "effects": {
+          "souverainete": -5,
+          "cooperation": 15,
+          "cohesion": -5,
+          "durabilite": 0
+        },
+        "feedback": "Stratégie d'attribution publique (« name and shame ») pour restaurer la dissuasion diplomatique."
+      }
+    },
+    {
+      "id": "t2_017",
+      "tier": "fondamental",
+      "weight": 10,
+      "speaker": "Stratège nucléaire",
+      "prompt": "Une puissance régionale dotée de l'arme nucléaire menace d'envahir un allié non nucléaire.",
+      "pedagogy": {
+        "jalon_programme": "Axe 1 : Dissuasion nucléaire et montée aux extrêmes",
+        "notions": [
+          "Dissuasion nucléaire",
+          "Équilibre de la terreur",
+          "Prolifération"
+        ],
+        "a_retenir_copie": "L'arme nucléaire bloque la « montée aux extrêmes » directe entre puissances dotées, mais n'empêche pas les conflits périphériques conventionnels."
+      },
+      "left": {
+        "label": "Étendre votre parapluie nucléaire et livrer des armes conventionnelles",
+        "effects": {
+          "souverainete": 10,
+          "cooperation": 10,
+          "cohesion": -5,
+          "durabilite": -15
+        },
+        "feedback": "Logique de dissuasion élargie (ex. : garantie nucléaire de l'OTAN) qui contient l'escalade directe tout en soutenant l'allié."
+      },
+      "right": {
+        "label": "Refuser toute implication pour éviter le risque nucléaire",
+        "effects": {
+          "souverainete": -10,
+          "cooperation": -15,
+          "cohesion": 10,
+          "durabilite": 15
+        },
+        "feedback": "Évite l'affrontement direct mais ruine la crédibilité des alliances et encourage la prolifération nucléaire."
+      }
+    },
+    {
+      "id": "t2_018",
+      "tier": "fondamental",
+      "weight": 10,
+      "speaker": "Économiste de la défense",
+      "prompt": "Pour soutenir un effort de guerre prolongé, l'État doit réorienter l'appareil productif civil.",
+      "pedagogy": {
+        "jalon_programme": "Axe 1 : De la guerre limitée à la guerre totale (XXe siècle)",
+        "notions": [
+          "Économie de guerre",
+          "Guerre totale",
+          "Arrière"
+        ],
+        "a_retenir_copie": "La guerre totale (1914-1918, 1939-1945) mobilise l'ensemble des ressources humaines, économiques, financières et morales d'une nation."
+      },
+      "left": {
+        "label": "Instaurer une économie de guerre dirigée par l'État",
+        "effects": {
+          "souverainete": 15,
+          "cooperation": -5,
+          "cohesion": -10,
+          "durabilite": -5
+        },
+        "feedback": "Reconversion industrielle rapide au prix de déficits publics massifs et de restrictions pour les ménages."
+      },
+      "right": {
+        "label": "S'appuyer uniquement sur les stocks existants et les achats à l'étranger",
+        "effects": {
+          "souverainete": -15,
+          "cooperation": 10,
+          "cohesion": 10,
+          "durabilite": 0
+        },
+        "feedback": "Préserve le niveau de vie immédiat mais crée une dépendance stratégique critique en cas de conflit long."
+      }
+    },
+    {
+      "id": "t2_019",
+      "tier": "fondamental",
+      "weight": 10,
+      "speaker": "Envoyé au Moyen-Orient",
+      "prompt": "Dans un pays du Moyen-Orient morcelé, les rivalités religieuses et les ingérences étrangères alimentent une guerre civile.",
+      "pedagogy": {
+        "jalon_programme": "Objet conclusif : Le Moyen-Orient — Foyer de conflits multiples",
+        "notions": [
+          "Confessionnalisme",
+          "Rivalité sunnites/chiites",
+          "Ingérences régionales"
+        ],
+        "a_retenir_copie": "Les conflits au Moyen-Orient (Liban, Syrie, Yémen) articulent souvent fractures internes (confessionnelles, ethniques) et rivalités de puissances régionales (Iran, Arabie saoudite, Turquie)."
+      },
+      "left": {
+        "label": "Réunir toutes les puissances régionales à une conférence de paix",
+        "effects": {
+          "souverainete": -5,
+          "cooperation": 15,
+          "cohesion": 5,
+          "durabilite": -10
+        },
+        "feedback": "Approche globale indispensable (ex. : accords de Taëf en 1989 pour le Liban), mais longue à négocier."
+      },
+      "right": {
+        "label": "Soutenir un seul camp pour imposer une victoire rapide",
+        "effects": {
+          "souverainete": 10,
+          "cooperation": -15,
+          "cohesion": -10,
+          "durabilite": 10
+        },
+        "feedback": "Logique de guerre par procuration qui prolonge l'instabilité régionale."
+      }
+    },
+    {
+      "id": "t2_020",
+      "tier": "fondamental",
+      "weight": 10,
+      "speaker": "Commissaire européen",
+      "prompt": "Deux anciens ennemis héréditaires souhaitent sceller une réconciliation durable après un conflit dévastateur.",
+      "pedagogy": {
+        "jalon_programme": "Axe 2 : La construction de la paix par l'intégration économique et politique",
+        "notions": [
+          "Construction européenne",
+          "Interdépendance",
+          "Réconciliation"
+        ],
+        "a_retenir_copie": "La construction européenne (CECA 1951, traité de Rome 1957, traité de l'Élysée 1963) est le modèle abouti de paix par la solidarité de fait (Robert Schuman)."
+      },
+      "left": {
+        "label": "Mutualiser les ressources stratégiques et créer des institutions communes",
+        "effects": {
+          "souverainete": -15,
+          "cooperation": 20,
+          "cohesion": 10,
+          "durabilite": -10
+        },
+        "feedback": "Méthode Monnet-Schuman : rendre la guerre non seulement impensable, mais matériellement impossible."
+      },
+      "right": {
+        "label": "Se limiter à un simple pacte de non-agression bilatéral",
+        "effects": {
+          "souverainete": 10,
+          "cooperation": -5,
+          "cohesion": -5,
+          "durabilite": 5
+        },
+        "feedback": "Un traité sans intégration économique reste révocable dès que le rapport de force change (ex. : pacte Briand-Kellogg de 1928)."
+      }
+    },
+    {
+      "id": "t2_021",
+      "tier": "fondamental",
+      "weight": 10,
+      "speaker": "Juriste international",
+      "prompt": "Une armée utilise des armes chimiques interdites contre des civils.",
+      "pedagogy": {
+        "jalon_programme": "Axe 2 : L'encadrement juridique de la guerre (Droit international humanitaire)",
+        "notions": [
+          "Conventions de Genève (1949)",
+          "Crimes de guerre",
+          "Jus in bello"
+        ],
+        "a_retenir_copie": "Les conventions de Genève (1949) codifient le droit de la guerre (jus in bello) en protégeant les civils, les blessés et les prisonniers de guerre."
+      },
+      "left": {
+        "label": "Déclencher une enquête internationale et des sanctions ciblées",
+        "effects": {
+          "souverainete": -5,
+          "cooperation": 15,
+          "cohesion": 5,
+          "durabilite": -10
+        },
+        "feedback": "Défense des normes du droit international humanitaire (ex. : action de l'OIAC sur les armes chimiques)."
+      },
+      "right": {
+        "label": "Fermer les yeux pour préserver un accord commercial stratégique",
+        "effects": {
+          "souverainete": 5,
+          "cooperation": -15,
+          "cohesion": -10,
+          "durabilite": 15
+        },
+        "feedback": "La Realpolitik affaiblit la crédibilité des traités internationaux et banalise les violations du droit de la guerre."
+      }
+    },
+    {
+      "id": "t2_022",
+      "tier": "fondamental",
+      "weight": 10,
+      "speaker": "Amiral commandant la flotte",
+      "prompt": "Un détroit stratégique du Moyen-Orient est miné, bloquant 20 % du trafic pétrolier mondial.",
+      "pedagogy": {
+        "jalon_programme": "Objet conclusif : Le Moyen-Orient — Enjeux énergétiques et maritimes",
+        "notions": [
+          "Détroit d'Ormuz",
+          "Liberté de navigation",
+          "Sécurisation des flux"
+        ],
+        "a_retenir_copie": "Les détroits du Moyen-Orient (Ormuz, Bab-el-Mandeb) sont des points de passage stratégiques dont le blocage a un impact immédiat sur l'économie mondiale."
+      },
+      "left": {
+        "label": "Organiser une mission navale multinationale d'escorte",
+        "effects": {
+          "souverainete": 5,
+          "cooperation": 15,
+          "cohesion": 0,
+          "durabilite": -15
+        },
+        "feedback": "Réponse collective pour garantir la liberté de navigation (convention de Montego Bay, 1982) sans escalade terrestre."
+      },
+      "right": {
+        "label": "Bombarder les bases côtières responsables en représailles",
+        "effects": {
+          "souverainete": 15,
+          "cooperation": -15,
+          "cohesion": 5,
+          "durabilite": 0
+        },
+        "feedback": "Action unilatérale forte qui risque d'embraser l'ensemble du golfe Persique."
+      }
+    },
+    {
+      "id": "t2_023",
+      "tier": "fondamental",
+      "weight": 10,
+      "speaker": "Directrice d'ONG humanitaire",
+      "prompt": "Une ville assiégée manque d'eau et de médicaments, mais les belligérants refusent le passage des convois.",
+      "pedagogy": {
+        "jalon_programme": "Axe 2 : Les acteurs non étatiques dans la construction de la paix",
+        "notions": [
+          "CICR",
+          "ONG humanitaires",
+          "Couloirs humanitaires"
+        ],
+        "a_retenir_copie": "Le Comité international de la Croix-Rouge (CICR, fondé en 1863) et les ONG (MSF) agissent grâce à leur neutralité pour négocier l'accès aux victimes."
+      },
+      "left": {
+        "label": "Appuyer la médiation neutre du CICR pour ouvrir un couloir",
+        "effects": {
+          "souverainete": -5,
+          "cooperation": 10,
+          "cohesion": 15,
+          "durabilite": -15
+        },
+        "feedback": "Efficacité de la diplomatie humanitaire neutre là où les États sont bloqués par la méfiance."
+      },
+      "right": {
+        "label": "Forcer le blocus par un parachutage militaire unilatéral",
+        "effects": {
+          "souverainete": 10,
+          "cooperation": -10,
+          "cohesion": 5,
+          "durabilite": 0
+        },
+        "feedback": "Geste fort mais qui risque d'assimiler l'aide humanitaire à une opération militaire."
+      }
+    },
+    {
+      "id": "t2_024",
+      "tier": "fondamental",
+      "weight": 10,
+      "speaker": "Conseiller sécurité",
+      "prompt": "Une société militaire privée (mercenaires) est engagée par un État voisin pour sécuriser des mines.",
+      "pedagogy": {
+        "jalon_programme": "Axe 1 : La privatisation de la guerre",
+        "notions": [
+          "Sociétés militaires privées (SMP)",
+          "Monopole de la violence légitime",
+          "Guerre hybride"
+        ],
+        "a_retenir_copie": "Le recours aux SMP (ex. : Blackwater en Irak, groupe Wagner en Afrique) remet en cause le monopole étatique de la violence légitime défini par Max Weber."
+      },
+      "left": {
+        "label": "Sanctionner juridiquement et financièrement ces sociétés privées",
+        "effects": {
+          "souverainete": -5,
+          "cooperation": 15,
+          "cohesion": 5,
+          "durabilite": -10
+        },
+        "feedback": "Tentative de réaffirmer le droit international face au déni plausible utilisé par les États commanditaires."
+      },
+      "right": {
+        "label": "Recourir à votre tour à des prestataires privés pour ne pas exposer vos soldats",
+        "effects": {
+          "souverainete": 5,
+          "cooperation": -15,
+          "cohesion": 10,
+          "durabilite": 5
+        },
+        "feedback": "Banalisation de la privatisation de la guerre qui affaiblit le contrôle démocratique sur l'usage de la force."
+      }
+    },
+    {
+      "id": "t2_025",
+      "tier": "fondamental",
+      "weight": 10,
+      "speaker": "Médiateur régional",
+      "prompt": "Un traité de paix est signé entre gouvernements, mais les sociétés civiles restent profondément divisées.",
+      "pedagogy": {
+        "jalon_programme": "Axe 2 : Les conditions d'une paix durable",
+        "notions": [
+          "Paix froide",
+          "Société civile",
+          "Mémoire et réconciliation"
+        ],
+        "a_retenir_copie": "Un traité interétatique ne garantit qu'une « paix froide » (ex. : paix israélo-égyptienne) s'il n'est pas relayé par des échanges culturels, économiques et éducatifs."
+      },
+      "left": {
+        "label": "Financer des programmes d'échanges jeunesse et de manuels communs",
+        "effects": {
+          "souverainete": -5,
+          "cooperation": 15,
+          "cohesion": 15,
+          "durabilite": -20
+        },
+        "feedback": "Modèle de l'Office franco-allemand pour la jeunesse (OFAJ, 1963) : ancrer la paix dans les sociétés sur le temps long."
+      },
+      "right": {
+        "label": "Considérer que la signature diplomatique suffit à clore le dossier",
+        "effects": {
+          "souverainete": 10,
+          "cooperation": -10,
+          "cohesion": -10,
+          "durabilite": 15
+        },
+        "feedback": "Risque de fragilité du traité en cas de changement politique ou de crise économique."
+      }
+    },
+    {
+      "id": "t2_026",
+      "tier": "auteur",
+      "weight": 10,
+      "speaker": "Carl von Clausewitz",
+      "prompt": "Vos généraux réclament carte blanche pour écraser l'ennemi sans interférence du gouvernement.",
+      "pedagogy": {
+        "jalon_programme": "Axe 1 : La pensée de Clausewitz (De la guerre, 1832)",
+        "notions": [
+          "Subordination du militaire au politique",
+          "Fin politique",
+          "Instrument de la politique"
+        ],
+        "a_retenir_copie": "Pour Clausewitz, « la guerre n'est que la continuation de la politique par d'autres moyens » : le chef politique doit toujours fixer l'objectif et contrôler l'usage de la force."
+      },
+      "left": {
+        "label": "Imposer des objectifs politiques stricts aux opérations militaires",
+        "effects": {
+          "souverainete": 5,
+          "cooperation": 10,
+          "cohesion": 5,
+          "durabilite": -15
+        },
+        "feedback": "Application directe du précepte clausewitzien : la victoire militaire n'a de sens que si elle sert une paix politique durable."
+      },
+      "right": {
+        "label": "Laisser l'état-major mener une guerre d'anéantissement totale",
+        "effects": {
+          "souverainete": 15,
+          "cooperation": -20,
+          "cohesion": -10,
+          "durabilite": 10
+        },
+        "feedback": "Dérive militariste (ex. : dictature de Ludendorff en Allemagne en 1917-1918) qui rend tout compromis diplomatique impossible."
+      }
+    },
+    {
+      "id": "t2_027",
+      "tier": "auteur",
+      "weight": 10,
+      "speaker": "Carl von Clausewitz",
+      "prompt": "Une escarmouche frontalière dégénère : chaque camp envoie des renforts pour surclasser l'autre.",
+      "pedagogy": {
+        "jalon_programme": "Axe 1 : Guerre absolue vs guerre réelle chez Clausewitz",
+        "notions": [
+          "Montée aux extrêmes",
+          "Friction",
+          "Guerre réelle"
+        ],
+        "a_retenir_copie": "Clausewitz distingue la « guerre absolue » (concept théorique d'escalade illimitée) de la « guerre réelle », freinée par les frictions logistiques, morales et politiques."
+      },
+      "left": {
+        "label": "Stopper l'escalade et proposer un gel des positions",
+        "effects": {
+          "souverainete": -10,
+          "cooperation": 15,
+          "cohesion": 5,
+          "durabilite": -5
+        },
+        "feedback": "Le calcul politique joue son rôle modérateur et empêche la montée aux extrêmes."
+      },
+      "right": {
+        "label": "Doubler les effectifs pour obtenir une décision rapide",
+        "effects": {
+          "souverainete": 15,
+          "cooperation": -15,
+          "cohesion": -10,
+          "durabilite": 5
+        },
+        "feedback": "Engrenage de la montée aux extrêmes où la logique militaire dicte sa loi au politique."
+      }
+    },
+    {
+      "id": "t2_028",
+      "tier": "auteur",
+      "weight": 10,
+      "speaker": "Carl von Clausewitz",
+      "prompt": "La météo, le moral des troupes et les pannes logistiques ralentissent votre offensive pourtant bien planifiée.",
+      "pedagogy": {
+        "jalon_programme": "Axe 1 : Les concepts clausewitziens — La friction et le brouillard de la guerre",
+        "notions": [
+          "Friction",
+          "Brouillard de la guerre",
+          "Trinité clausewitzienne"
+        ],
+        "a_retenir_copie": "Clausewitz appelle « friction » l'ensemble des imprévus concrets qui distinguent la guerre sur le papier de la guerre réelle."
+      },
+      "left": {
+        "label": "Adapter le plan avec prudence et consolider la logistique",
+        "effects": {
+          "souverainete": -5,
+          "cooperation": 5,
+          "cohesion": 10,
+          "durabilite": -10
+        },
+        "feedback": "Prise en compte réaliste des limites matérielles et du facteur humain (trinité peuple / armée / gouvernement)."
+      },
+      "right": {
+        "label": "Forcer l'avancée coûte que coûte pour tenir le calendrier",
+        "effects": {
+          "souverainete": 10,
+          "cooperation": -5,
+          "cohesion": -15,
+          "durabilite": 10
+        },
+        "feedback": "Ignorer la friction mène aux désastres logistiques (ex. : campagne de Russie de 1812)."
+      }
+    },
+    {
+      "id": "t2_029",
+      "tier": "auteur",
+      "weight": 10,
+      "speaker": "Raymond Aron",
+      "prompt": "Deux superpuissances dotées de l'arme nucléaire s'affrontent idéologiquement sans jamais se déclarer la guerre.",
+      "pedagogy": {
+        "jalon_programme": "Axe 1 : Paix et guerre entre les nations (Raymond Aron, 1962)",
+        "notions": [
+          "Paix impossible, guerre improbable",
+          "Guerre froide",
+          "Dissuasion"
+        ],
+        "a_retenir_copie": "Raymond Aron résume la Guerre froide par la formule « paix impossible, guerre improbable » : l'arme nucléaire interdit l'affrontement direct mais perpétue la rivalité."
+      },
+      "left": {
+        "label": "Maintenir la coexistence pacifique et les canaux de contrôle des armements",
+        "effects": {
+          "souverainete": -5,
+          "cooperation": 15,
+          "cohesion": 5,
+          "durabilite": -10
+        },
+        "feedback": "Logique de la Détente et des accords SALT (1972) : gérer l'équilibre de la terreur."
+      },
+      "right": {
+        "label": "Relancer une course aux armements technologiques pour épuiser l'adversaire",
+        "effects": {
+          "souverainete": 15,
+          "cooperation": -15,
+          "cohesion": -10,
+          "durabilite": 10
+        },
+        "feedback": "Stratégie de l'Initiative de défense stratégique (IDS) de Reagan en 1983, efficace mais risquée."
+      }
+    },
+    {
+      "id": "t2_030",
+      "tier": "auteur",
+      "weight": 10,
+      "speaker": "Johan Galtung",
+      "prompt": "Les combats ont cessé depuis cinq ans, mais les inégalités et les discriminations perdurent dans le pays.",
+      "pedagogy": {
+        "jalon_programme": "Axe 2 : Paix négative et paix positive (Johan Galtung, 1969)",
+        "notions": [
+          "Paix négative",
+          "Paix positive",
+          "Violence structurelle"
+        ],
+        "a_retenir_copie": "Le sociologue norvégien Johan Galtung distingue la « paix négative » (simple absence de guerre directe) de la « paix positive » (suppression de la violence structurelle, justice sociale)."
+      },
+      "left": {
+        "label": "Engager des réformes sociales, éducatives et foncières profondes",
+        "effects": {
+          "souverainete": -5,
+          "cooperation": 10,
+          "cohesion": 20,
+          "durabilite": -20
+        },
+        "feedback": "Construction d'une paix positive durable s'attaquant aux racines socio-économiques du conflit."
+      },
+      "right": {
+        "label": "Maintenir l'ordre uniquement par la présence policière et militaire",
+        "effects": {
+          "souverainete": 10,
+          "cooperation": -5,
+          "cohesion": -20,
+          "durabilite": 15
+        },
+        "feedback": "Simple paix négative : le conflit reste latent et risque de resurgir à la moindre crise."
+      }
+    },
+    {
+      "id": "t2_031",
+      "tier": "auteur",
+      "weight": 10,
+      "speaker": "Emmanuel Kant",
+      "prompt": "Vous rédigez un projet d'organisation internationale pour prévenir définitivement les guerres en Europe.",
+      "pedagogy": {
+        "jalon_programme": "Axe 2 : Projet de paix perpétuelle (Emmanuel Kant, 1795)",
+        "notions": [
+          "Paix perpétuelle",
+          "Fédération d'États libres",
+          "Droit cosmopolitique"
+        ],
+        "a_retenir_copie": "Dans Projet de paix perpétuelle (1795), Kant propose une fédération d'États républicains liés par le droit et le commerce, matrice intellectuelle de la SDN et de l'ONU."
+      },
+      "left": {
+        "label": "Fonder une fédération d'États fondée sur le droit et le commerce libre",
+        "effects": {
+          "souverainete": -15,
+          "cooperation": 20,
+          "cohesion": 10,
+          "durabilite": -10
+        },
+        "feedback": "Inspiration directe des 14 points de Woodrow Wilson (1918) et de la création de la Société des Nations (1919)."
+      },
+      "right": {
+        "label": "Miser uniquement sur l'équilibre des puissances armées",
+        "effects": {
+          "souverainete": 15,
+          "cooperation": -10,
+          "cohesion": -5,
+          "durabilite": 0
+        },
+        "feedback": "Approche réaliste (système de Metternich au Congrès de Vienne en 1815) qui stabilise temporairement mais n'abolit pas la guerre."
+      }
+    },
+    {
+      "id": "t2_032",
+      "tier": "auteur",
+      "weight": 10,
+      "speaker": "Thomas Hobbes",
+      "prompt": "En l'absence d'un gouvernement mondial, chaque État craint que son voisin ne s'arme secrètement.",
+      "pedagogy": {
+        "jalon_programme": "Introduction / Axe 1 : Le réalisme en relations internationales (Hobbes, Morgenthau)",
+        "notions": [
+          "Anarchie internationale",
+          "Dilemme de sécurité",
+          "Réalisme"
+        ],
+        "a_retenir_copie": "Selon l'école réaliste (héritière de Hobbes), le système international est anarchique (sans autorité supérieure), générant un « dilemme de sécurité » entre États."
+      },
+      "left": {
+        "label": "Augmenter le budget militaire par précaution défensive",
+        "effects": {
+          "souverainete": 15,
+          "cooperation": -15,
+          "cohesion": 5,
+          "durabilite": -5
+        },
+        "feedback": "Illustration du dilemme de sécurité : en renforçant sa propre sécurité, chaque État inquiète son voisin et déclenche une course aux armements."
+      },
+      "right": {
+        "label": "Proposer un traité de transparence et d'inspection mutuelle",
+        "effects": {
+          "souverainete": -10,
+          "cooperation": 15,
+          "cohesion": 0,
+          "durabilite": 0
+        },
+        "feedback": "Approche libérale/institutionnaliste : réduire l'incertitude par des règles vérifiables (ex. : traité FNI de 1987)."
+      }
+    },
+    {
+      "id": "t2_033",
+      "tier": "auteur",
+      "weight": 10,
+      "speaker": "Joseph Nye",
+      "prompt": "Vous voulez renforcer l'influence de votre pays sans déclencher d'intervention militaire coûteuse.",
+      "pedagogy": {
+        "jalon_programme": "Axe 1 / Axe 2 : Hard power, Soft power et Smart power (Joseph Nye)",
+        "notions": [
+          "Soft power",
+          "Hard power",
+          "Smart power"
+        ],
+        "a_retenir_copie": "Joseph Nye (1990) définit le « soft power » comme la capacité d'un État à influencer les autres par l'attraction (culture, valeurs, diplomatie) plutôt que par la coercition."
+      },
+      "left": {
+        "label": "Investir dans la diplomatie culturelle, les universités et l'aide au développement",
+        "effects": {
+          "souverainete": -5,
+          "cooperation": 15,
+          "cohesion": 10,
+          "durabilite": -15
+        },
+        "feedback": "Déploiement du soft power qui légitime l'influence internationale sur le long terme."
+      },
+      "right": {
+        "label": "Multiplier les démonstrations navales et sanctions économiques",
+        "effects": {
+          "souverainete": 15,
+          "cooperation": -15,
+          "cohesion": -5,
+          "durabilite": 5
+        },
+        "feedback": "Recours exclusif au hard power, efficace à court terme mais générateur de ressentiment."
+      }
+    },
+    {
+      "id": "t2_034",
+      "tier": "auteur",
+      "weight": 10,
+      "speaker": "Mary Kaldor",
+      "prompt": "Un conflit civil éclate dans un État failli, mêlant seigneurs de guerre, trafics illicites et identités ethniques.",
+      "pedagogy": {
+        "jalon_programme": "Axe 1 : Les « nouvelles guerres » (Mary Kaldor, 1999)",
+        "notions": [
+          "Nouvelles guerres",
+          "États faillis",
+          "Économie prédatrice"
+        ],
+        "a_retenir_copie": "La politologue Mary Kaldor analyse les « nouvelles guerres » post-Guerre froide (ex. : ex-Yougoslavie, Somalie) : conflits intra-étatiques identitaires financés par la prédation."
+      },
+      "left": {
+        "label": "Couper les circuits de financement illicites et soutenir l'État de droit",
+        "effects": {
+          "souverainete": -5,
+          "cooperation": 15,
+          "cohesion": 10,
+          "durabilite": -15
+        },
+        "feedback": "Traitement des causes profondes des conflits intra-étatiques contemporains."
+      },
+      "right": {
+        "label": "Traiter le conflit comme une guerre classique entre deux armées",
+        "effects": {
+          "souverainete": 10,
+          "cooperation": -10,
+          "cohesion": -10,
+          "durabilite": 10
+        },
+        "feedback": "Inadaptation des doctrines militaires conventionnelles face à l'effondrement institutionnel."
+      }
+    },
+    {
+      "id": "t2_035",
+      "tier": "auteur",
+      "weight": 10,
+      "speaker": "Gérard Chaliand",
+      "prompt": "Un mouvement insurrectionnel faible militairement refuse toute bataille rangée et joue sur le temps long.",
+      "pedagogy": {
+        "jalon_programme": "Axe 1 : Théorie et histoire des guerres irrégulières (Gérard Chaliand)",
+        "notions": [
+          "Guerre asymétrique",
+          "Stratégie du faible au fort",
+          "Usure psychologique"
+        ],
+        "a_retenir_copie": "Gérard Chaliand montre que la guerre irrégulière est une stratégie du faible au fort visant à user la volonté politique de la puissance supérieure."
+      },
+      "left": {
+        "label": "Gagner la bataille politique et sécuriser les populations locales",
+        "effects": {
+          "souverainete": -5,
+          "cooperation": 10,
+          "cohesion": 15,
+          "durabilite": -15
+        },
+        "feedback": "Compréhension que le centre de gravité d'une guerre irrégulière est le soutien de la population, non la conquête de terrain."
+      },
+      "right": {
+        "label": "Miser uniquement sur la supériorité technologique et aérienne",
+        "effects": {
+          "souverainete": 10,
+          "cooperation": -5,
+          "cohesion": -15,
+          "durabilite": 10
+        },
+        "feedback": "Le fort gagne toutes les batailles tactiques mais perd la guerre politiquement (ex. : Algérie, Vietnam, Afghanistan)."
+      }
+    },
+    {
+      "id": "t2_036",
+      "tier": "auteur",
+      "weight": 10,
+      "speaker": "Grotius (Hugo de Groot)",
+      "prompt": "Des navires marchands sont saisis en haute mer au nom de revendications territoriales exclusives.",
+      "pedagogy": {
+        "jalon_programme": "Axe 2 : Les fondements du droit international (Grotius, Mare Liberum, 1609)",
+        "notions": [
+          "Droit de la mer",
+          "Droit des gens",
+          "Liberté des mers"
+        ],
+        "a_retenir_copie": "Le juriste hollandais Hugo Grotius pose au XVIIe siècle les bases du droit international moderne et de la liberté de navigation (Mare Liberum, 1609)."
+      },
+      "left": {
+        "label": "Défendre le principe de liberté des mers et d'arbitrage juridique",
+        "effects": {
+          "souverainete": -5,
+          "cooperation": 15,
+          "cohesion": 5,
+          "durabilite": -10
+        },
+        "feedback": "Ancêtre juridique de la Convention des Nations unies sur le droit de la mer (Montego Bay, 1982)."
+      },
+      "right": {
+        "label": "Imposer un péage naval unilatéral dans vos eaux adjacentes",
+        "effects": {
+          "souverainete": 15,
+          "cooperation": -15,
+          "cohesion": 0,
+          "durabilite": 5
+        },
+        "feedback": "Logique de « mer fermée » (Mare Clausum) génératrice de conflits maritimes."
+      }
+    },
+    {
+      "id": "t2_037",
+      "tier": "auteur",
+      "weight": 10,
+      "speaker": "Woodrow Wilson",
+      "prompt": "À la fin d'un conflit mondial, vous devez poser les bases d'un nouvel ordre international.",
+      "pedagogy": {
+        "jalon_programme": "Axe 2 : L'idéalisme wilsonien et la Société des Nations (1918-1919)",
+        "notions": [
+          "Droit des peuples à disposer d'eux-mêmes",
+          "Sécurité collective",
+          "SDN"
+        ],
+        "a_retenir_copie": "Les 14 points de Woodrow Wilson (janvier 1918) fondent la sécurité collective (SDN) et la diplomatie ouverte, mais se heurtent au refus du Sénat américain et aux nationalismes."
+      },
+      "left": {
+        "label": "Créer une assemblée permanente des nations avec arbitrage obligatoire",
+        "effects": {
+          "souverainete": -15,
+          "cooperation": 20,
+          "cohesion": 5,
+          "durabilite": -5
+        },
+        "feedback": "Création de la SDN en 1919 : progrès historique du multilatéralisme, mais affaibli par l'absence de force armée propre et le retrait américain."
+      },
+      "right": {
+        "label": "Exiger des réparations écrasantes et des annexions territoriales",
+        "effects": {
+          "souverainete": 15,
+          "cooperation": -20,
+          "cohesion": 5,
+          "durabilite": 0
+        },
+        "feedback": "Logique de paix punitive qui nourrit le revanchisme (critiquée par Keynes dans Les Conséquences économiques de la paix)."
+      }
+    },
+    {
+      "id": "t2_038",
+      "tier": "auteur",
+      "weight": 10,
+      "speaker": "Hans Morgenthau",
+      "prompt": "Votre ministre propose d'aligner toute la politique étrangère sur la promotion morale des droits humains.",
+      "pedagogy": {
+        "jalon_programme": "Introduction : Le débat Réalisme vs Idéalisme en géopolitique",
+        "notions": [
+          "Intérêt national",
+          "Équilibre des puissances",
+          "Realpolitik"
+        ],
+        "a_retenir_copie": "Pour Hans Morgenthau (Politics Among Nations, 1948), la politique internationale est régie par la défense de l'intérêt national défini en termes de puissance."
+      },
+      "left": {
+        "label": "Prioriser l'intérêt national et les alliances stratégiques pragmatiques",
+        "effects": {
+          "souverainete": 15,
+          "cooperation": -5,
+          "cohesion": -5,
+          "durabilite": 0
+        },
+        "feedback": "Approche réaliste (Realpolitik) qui évite les croisades idéologiques mais peut sacrifier les valeurs démocratiques."
+      },
+      "right": {
+        "label": "Subordonner toutes les alliances au respect strict des droits humains",
+        "effects": {
+          "souverainete": -10,
+          "cooperation": 10,
+          "cohesion": 10,
+          "durabilite": -10
+        },
+        "feedback": "Approche idéaliste cohérente moralement mais exposée à l'accusation de « deux poids, deux mesures »."
+      }
+    },
+    {
+      "id": "t2_039",
+      "tier": "auteur",
+      "weight": 10,
+      "speaker": "Bertrand Badie",
+      "prompt": "Des acteurs non étatiques (diasporas, ONG, firmes) pèsent désormais autant que les diplomates officiels.",
+      "pedagogy": {
+        "jalon_programme": "Axe 2 : La crise du système westphalien (Bertrand Badie)",
+        "notions": [
+          "Post-westphalien",
+          "Transnationalisme",
+          "Impuissance de la puissance"
+        ],
+        "a_retenir_copie": "Le politologue Bertrand Badie montre que le monde contemporain est « post-westphalien » : les États n'ont plus le monopole des relations internationales et la puissance militaire ne garantit plus la victoire."
+      },
+      "left": {
+        "label": "Intégrer les acteurs transnationaux et la société civile aux négociations",
+        "effects": {
+          "souverainete": -10,
+          "cooperation": 15,
+          "cohesion": 10,
+          "durabilite": -10
+        },
+        "feedback": "Adaptation de la diplomatie aux réalités transnationales du XXIe siècle."
+      },
+      "right": {
+        "label": "Réserver strictement les négociations aux seuls États souverains",
+        "effects": {
+          "souverainete": 15,
+          "cooperation": -15,
+          "cohesion": -5,
+          "durabilite": 5
+        },
+        "feedback": "Déni des mutations transnationales qui laisse de côté des acteurs décisifs sur le terrain."
+      }
+    },
+    {
+      "id": "t2_040",
+      "tier": "auteur",
+      "weight": 10,
+      "speaker": "Graham Allison",
+      "prompt": "Une puissance émergente rattrape rapidement votre puissance établie sur les plans économique et militaire.",
+      "pedagogy": {
+        "jalon_programme": "Axe 1 : Le « piège de Thucydide » (Graham Allison, 2017)",
+        "notions": [
+          "Piège de Thucydide",
+          "Transition de puissance",
+          "Rivalité hégémonique"
+        ],
+        "a_retenir_copie": "Graham Allison conceptualise le « piège de Thucydide » : lorsqu'une puissance montante menace de supplanter une puissance dominante, la peur réciproque mène fréquemment à la guerre."
+      },
+      "left": {
+        "label": "Établir des garde-fous diplomatiques et des domaines de coopération",
+        "effects": {
+          "souverainete": -10,
+          "cooperation": 15,
+          "cohesion": 5,
+          "durabilite": -5
+        },
+        "feedback": "Stratégie de « compétition gérée » pour déjouer la fatalité historique du piège de Thucydide."
+      },
+      "right": {
+        "label": "Contenir brutalement l'émergent par un blocus technologique et naval",
+        "effects": {
+          "souverainete": 15,
+          "cooperation": -20,
+          "cohesion": 5,
+          "durabilite": 0
+        },
+        "feedback": "Accentuation de la logique de confrontation bipolaire."
+      }
+    },
+    {
+      "id": "t2_041",
+      "tier": "auteur",
+      "weight": 10,
+      "speaker": "Amartya Sen",
+      "prompt": "Après un conflit civil, vous devez orienter l'aide internationale à la reconstruction.",
+      "pedagogy": {
+        "jalon_programme": "Axe 2 : La sécurité humaine (PNUD 1994, Amartya Sen)",
+        "notions": [
+          "Sécurité humaine",
+          "Capabilités",
+          "Développement humain"
+        ],
+        "a_retenir_copie": "Théorisée par le PNUD (1994) et l'économiste Amartya Sen, la « sécurité humaine » déplace la priorité de la sécurité de l'État vers la protection concrète des individus (santé, alimentation, libertés)."
+      },
+      "left": {
+        "label": "Prioriser la santé, l'éducation et la sécurité alimentaire des populations",
+        "effects": {
+          "souverainete": -5,
+          "cooperation": 10,
+          "cohesion": 15,
+          "durabilite": -15
+        },
+        "feedback": "Application du concept de sécurité humaine : on prévient le retour de la violence en restaurant les capacités des citoyens."
+      },
+      "right": {
+        "label": "Affecter 80 % de l'aide au rééquipement de l'armée nationale",
+        "effects": {
+          "souverainete": 15,
+          "cooperation": -10,
+          "cohesion": -15,
+          "durabilite": 10
+        },
+        "feedback": "Vision purement étatique de la sécurité qui néglige la détresse économique de la population."
+      }
+    },
+    {
+      "id": "t2_042",
+      "tier": "auteur",
+      "weight": 10,
+      "speaker": "Michel Foucault / Clausewitz inversé",
+      "prompt": "En temps de paix apparente, les tensions sociales et économiques reproduisent les rapports de force d'une guerre passée.",
+      "pedagogy": {
+        "jalon_programme": "Introduction : Les frontières floues entre paix et guerre",
+        "notions": [
+          "Continuum paix-guerre",
+          "Inversion de Clausewitz",
+          "Pacification"
+        ],
+        "a_retenir_copie": "Inversant la formule de Clausewitz, Michel Foucault suggère que la politique peut être « la continuation de la guerre par d'autres moyens » lorsque la paix entérine la domination du vainqueur."
+      },
+      "left": {
+        "label": "Partager le pouvoir politique et économique avec les minorités",
+        "effects": {
+          "souverainete": -10,
+          "cooperation": 10,
+          "cohesion": 15,
+          "durabilite": -10
+        },
+        "feedback": "Dépassement des rapports de force issus de la guerre par l'inclusion démocratique."
+      },
+      "right": {
+        "label": "Verrouiller les institutions au profit exclusif des vainqueurs",
+        "effects": {
+          "souverainete": 15,
+          "cooperation": -10,
+          "cohesion": -15,
+          "durabilite": 10
+        },
+        "feedback": "La paix institutionnelle masque une guerre civile larvée."
+      }
+    },
+    {
+      "id": "t2_043",
+      "tier": "auteur",
+      "weight": 10,
+      "speaker": "Mao Zedong",
+      "prompt": "Votre mouvement insurrectionnel contrôle les campagnes mais les grandes villes restent aux mains du pouvoir.",
+      "pedagogy": {
+        "jalon_programme": "Axe 1 : La guerre révolutionnaire et la guérilla (Mao Zedong)",
+        "notions": [
+          "Guerre populaire prolongée",
+          "Encerclement des villes par les campagnes",
+          "Guerre révolutionnaire"
+        ],
+        "a_retenir_copie": "Mao Zedong théorise la guerre révolutionnaire en trois phases (défensive, équilibre, contre-offensive) où le guérillero vit au sein du peuple « comme un poisson dans l'eau »."
+      },
+      "left": {
+        "label": "Mobiliser la paysannerie par une réforme agraire avant l'offensive",
+        "effects": {
+          "souverainete": 5,
+          "cooperation": -5,
+          "cohesion": 15,
+          "durabilite": -10
+        },
+        "feedback": "Stratégie d'ancrage politique et social qui donne une base durable à l'insurrection."
+      },
+      "right": {
+        "label": "Lancer immédiatement un assaut frontal sur la capitale",
+        "effects": {
+          "souverainete": -15,
+          "cooperation": 0,
+          "cohesion": -10,
+          "durabilite": 15
+        },
+        "feedback": "Erreur stratégique majeure face à une armée régulière supérieure en puissance de feu."
+      }
+    },
+    {
+      "id": "t2_044",
+      "tier": "auteur",
+      "weight": 10,
+      "speaker": "Sun Tzu",
+      "prompt": "Vous pouvez soit assiéger une place forte au prix de lourdes pertes, soit diviser les alliés de l'ennemi par la ruse.",
+      "pedagogy": {
+        "jalon_programme": "Axe 1 : L'art de la guerre — Stratégie indirecte (Sun Tzu)",
+        "notions": [
+          "Stratégie indirecte",
+          "Ruse et renseignement",
+          "Vaincre sans combattre"
+        ],
+        "a_retenir_copie": "Contrairement à la bataille décisive recherchée par Napoléon et Clausewitz, Sun Tzu privilégie la stratégie indirecte : « soumettre l'ennemi sans livrer bataille »."
+      },
+      "left": {
+        "label": "Diviser la coalition adverse par la diplomatie et la désinformation",
+        "effects": {
+          "souverainete": 5,
+          "cooperation": 5,
+          "cohesion": 5,
+          "durabilite": -10
+        },
+        "feedback": "Économie des forces et victoire psychologique avant même l'affrontement armé."
+      },
+      "right": {
+        "label": "Lancer un assaut frontal massif sur la forteresse",
+        "effects": {
+          "souverainete": 10,
+          "cooperation": -10,
+          "cohesion": -15,
+          "durabilite": 10
+        },
+        "feedback": "Stratégie d'attrition coûteuse en hommes et en ressources."
+      }
+    },
+    {
+      "id": "t2_045",
+      "tier": "auteur",
+      "weight": 10,
+      "speaker": "Montesquieu",
+      "prompt": "Deux États voisins en tension envisagent de signer un traité de libre-échange ambitieux.",
+      "pedagogy": {
+        "jalon_programme": "Axe 2 : La paix par le commerce (« Le doux commerce », Montesquieu, 1748)",
+        "notions": [
+          "Doux commerce",
+          "Interdépendance économique",
+          "Mondialisation"
+        ],
+        "a_retenir_copie": "Dans De l'esprit des lois (1748), Montesquieu affirme que « l'effet naturel du commerce est de porter à la paix » en créant des dépendances mutuelles, thèse nuancée par les guerres mondiales."
+      },
+      "left": {
+        "label": "Développer les échanges commerciaux et les investissements croisés",
+        "effects": {
+          "souverainete": -10,
+          "cooperation": 15,
+          "cohesion": 5,
+          "durabilite": -5
+        },
+        "feedback": "Augmentation du coût d'opportunité d'une guerre, même si l'histoire montre (1914) que le commerce n'empêche pas toujours le conflit."
+      },
+      "right": {
+        "label": "Maintenir l'autarcie stratégique sur tous les secteurs",
+        "effects": {
+          "souverainete": 15,
+          "cooperation": -15,
+          "cohesion": -5,
+          "durabilite": 5
+        },
+        "feedback": "Protection de l'indépendance nationale au prix d'une méfiance accrue."
+      }
+    },
+    {
+      "id": "t2_046",
+      "tier": "auteur",
+      "weight": 10,
+      "speaker": "Carl Schmitt",
+      "prompt": "Des combattants irréguliers agissent sans uniforme, en dehors des lois de la guerre interétatique.",
+      "pedagogy": {
+        "jalon_programme": "Axe 1 : Théorie du partisan (Carl Schmitt, 1963)",
+        "notions": [
+          "Partisan",
+          "Engagement politique",
+          "Criminalisation de l'ennemi"
+        ],
+        "a_retenir_copie": "Carl Schmitt définit le « partisan » par quatre critères : irrégularité, mobilité accrue, engagement politique intense et caractère tellurique (attachement au territoire)."
+      },
+      "left": {
+        "label": "Leur reconnaître le statut de combattants sous condition de respect du droit",
+        "effects": {
+          "souverainete": -5,
+          "cooperation": 15,
+          "cohesion": 5,
+          "durabilite": -10
+        },
+        "feedback": "Logique des protocoles additionnels aux Conventions de Genève (1977) encadrant les mouvements de libération."
+      },
+      "right": {
+        "label": "Les qualifier de criminels de droit commun hors conventions",
+        "effects": {
+          "souverainete": 10,
+          "cooperation": -15,
+          "cohesion": -5,
+          "durabilite": 10
+        },
+        "feedback": "Création de zones grises juridiques (ex. : statut de « combattant illégal » à Guantánamo après 2001)."
+      }
+    },
+    {
+      "id": "t2_047",
+      "tier": "auteur",
+      "weight": 10,
+      "speaker": "Benoît Pelopidas",
+      "prompt": "Vos conseillers affirment que la dissuasion nucléaire garantit mathématiquement une paix éternelle.",
+      "pedagogy": {
+        "jalon_programme": "Axe 1 / Axe 2 : Les vulnérabilités nucléaires et le risque d'accident",
+        "notions": [
+          "Chance nucléaire",
+          "Fausse alerte",
+          "Désarmement (TNP, TIAN)"
+        ],
+        "a_retenir_copie": "Les travaux de Benoît Pelopidas soulignent le rôle de la chance dans l'évitement des catastrophes nucléaires (fausses alertes de 1979 et 1983) et les limites d'une paix reposant sur la terreur."
+      },
+      "left": {
+        "label": "Renforcer les lignes directes de crise et signer des traités de réduction",
+        "effects": {
+          "souverainete": -5,
+          "cooperation": 15,
+          "cohesion": 5,
+          "durabilite": -5
+        },
+        "feedback": "Réduction des risques d'erreur d'interprétation (ex. : traité New START)."
+      },
+      "right": {
+        "label": "Automatiser la riposte nucléaire pour la rendre plus crédible",
+        "effects": {
+          "souverainete": 15,
+          "cooperation": -15,
+          "cohesion": -10,
+          "durabilite": 5
+        },
+        "feedback": "Augmentation majeure du risque d'apocalypse accidentelle sur une erreur technique."
+      }
+    },
+    {
+      "id": "t2_048",
+      "tier": "auteur",
+      "weight": 10,
+      "speaker": "John Mearsheimer",
+      "prompt": "Une puissance régionale cherche à dominer son environnement proche pour garantir sa survie.",
+      "pedagogy": {
+        "jalon_programme": "Axe 1 : Le réalisme offensif (John Mearsheimer)",
+        "notions": [
+          "Hégémonie régionale",
+          "Réalisme offensif",
+          "Sphère d'influence"
+        ],
+        "a_retenir_copie": "Selon le réalisme offensif (John Mearsheimer), les grandes puissances cherchent en permanence à maximiser leur puissance relative pour devenir hégémoniques dans leur région."
+      },
+      "left": {
+        "label": "Former une coalition d'endiguement (« containment ») avec les voisins",
+        "effects": {
+          "souverainete": 5,
+          "cooperation": 15,
+          "cohesion": 0,
+          "durabilite": -15
+        },
+        "feedback": "Stratégie d'équilibrage (balancing) pour empêcher l'émergence d'un hégémon régional."
+      },
+      "right": {
+        "label": "Reconnaître une sphère d'influence exclusive en échange de la paix",
+        "effects": {
+          "souverainete": -10,
+          "cooperation": -5,
+          "cohesion": 5,
+          "durabilite": 10
+        },
+        "feedback": "Politique d'apaisement (ex. : accords de Munich en 1938), qui encourage souvent de nouvelles exigences."
+      }
+    },
+    {
+      "id": "t2_049",
+      "tier": "auteur",
+      "weight": 10,
+      "speaker": "Hannah Arendt",
+      "prompt": "Un régime autoritaire justifie une guerre extérieure par la nécessité d'unifier la population.",
+      "pedagogy": {
+        "jalon_programme": "Axe 1 : Guerre, idéologie et totalitarisme (Hannah Arendt)",
+        "notions": [
+          "Guerre idéologique",
+          "Totalitarisme",
+          "Mobilisation permanente"
+        ],
+        "a_retenir_copie": "Hannah Arendt montre que les régimes totalitaires utilisent la guerre et la désignation d'un ennemi permanent pour souder les masses et justifier la terreur."
+      },
+      "left": {
+        "label": "Soutenir la société civile indépendante et la liberté de l'information",
+        "effects": {
+          "souverainete": -5,
+          "cooperation": 10,
+          "cohesion": 15,
+          "durabilite": -15
+        },
+        "feedback": "Démantèlement de la propagande belliciste par la pluralité de l'information."
+      },
+      "right": {
+        "label": "Répondre par une propagande nationaliste miroir",
+        "effects": {
+          "souverainete": 10,
+          "cooperation": -15,
+          "cohesion": 10,
+          "durabilite": -5
+        },
+        "feedback": "Alimentation mutuelle des nationalismes qui verrouille toute issue diplomatique."
+      }
+    },
+    {
+      "id": "t2_050",
+      "tier": "auteur",
+      "weight": 10,
+      "speaker": "Michael Walzer",
+      "prompt": "Votre état-major propose de bombarder une usine militaire située au milieu d'un quartier résidentiel.",
+      "pedagogy": {
+        "jalon_programme": "Axe 2 : La théorie de la guerre juste (Michael Walzer, 1977)",
+        "notions": [
+          "Guerre juste",
+          "Proportionnalité",
+          "Discrimination civils/combattants"
+        ],
+        "a_retenir_copie": "Michael Walzer actualise la doctrine de la « guerre juste » autour de deux piliers : le jus ad bellum (juste cause) et le jus in bello (proportionnalité et immunité des non-combattants)."
+      },
+      "left": {
+        "label": "Annuler la frappe en raison du risque disproportionné pour les civils",
+        "effects": {
+          "souverainete": -10,
+          "cooperation": 15,
+          "cohesion": 10,
+          "durabilite": -10
+        },
+        "feedback": "Respect du principe de distinction et de proportionnalité du droit international humanitaire."
+      },
+      "right": {
+        "label": "Autoriser la frappe au nom de l'efficacité militaire immédiate",
+        "effects": {
+          "souverainete": 15,
+          "cooperation": -20,
+          "cohesion": -10,
+          "durabilite": 10
+        },
+        "feedback": "Violation du jus in bello entraînant une condamnation internationale et la perte de légitimité morale."
+      }
+    },
+    {
+      "id": "t2_051",
+      "tier": "etude_de_cas",
+      "weight": 10,
+      "speaker": "Analyste Sahel",
+      "prompt": "Un État allié du Sahel demande votre appui militaire contre des groupes djihadistes mobiles.",
+      "pedagogy": {
+        "jalon_programme": "Axe 1 : Guerres irrégulières et terrorisme contemporain (Opération Barkhane)",
+        "notions": [
+          "Contre-terrorisme",
+          "État fragile",
+          "Sentiment anti-occidental"
+        ],
+        "a_retenir_copie": "L'engagement français au Sahel (Serval 2013, Barkhane 2014-2022) illustre les succès tactiques initiaux suivis d'un rejet politique lié à l'absence de solution de gouvernance locale."
+      },
+      "left": {
+        "label": "Conditionner l'aide militaire à des réformes politiques et au développement",
+        "effects": {
+          "souverainete": -5,
+          "cooperation": 10,
+          "cohesion": 10,
+          "durabilite": -10
+        },
+        "feedback": "Approche globale (« 3D » : Défense, Diplomatie, Développement) indispensable pour stabiliser un État fragile."
+      },
+      "right": {
+        "label": "Maintenir une présence militaire lourde sans calendrier de sortie",
+        "effects": {
+          "souverainete": 10,
+          "cooperation": -10,
+          "cohesion": -15,
+          "durabilite": 10
+        },
+        "feedback": "Risque d'être perçu comme une force d'occupation et de favoriser l'arrivée d'acteurs concurrents (ex. : Wagner)."
+      }
+    },
+    {
+      "id": "t2_052",
+      "tier": "etude_de_cas",
+      "weight": 10,
+      "speaker": "Diplomate européen",
+      "prompt": "Un État envahit son voisin souverain en Europe en violation frontale de la Charte de l'ONU.",
+      "pedagogy": {
+        "jalon_programme": "Axe 1 / Axe 2 : Le retour de la guerre interétatique de haute intensité (Ukraine, 2022)",
+        "notions": [
+          "Guerre de haute intensité",
+          "Souveraineté territoriale",
+          "Sanctions économiques"
+        ],
+        "a_retenir_copie": "L'invasion de l'Ukraine par la Russie (février 2022) marque le retour en Europe de la guerre interétatique de haute intensité et réactive l'OTAN tout en paralysant le Conseil de sécurité de l'ONU."
+      },
+      "left": {
+        "label": "Livrer des armes à l'État agressé et adopter des sanctions massives",
+        "effects": {
+          "souverainete": 5,
+          "cooperation": 15,
+          "cohesion": 5,
+          "durabilite": -20
+        },
+        "feedback": "Soutien au droit de légitime défense (article 51 de la Charte de l'ONU) sans cobelligérance directe."
+      },
+      "right": {
+        "label": "Exiger de l'État agressé qu'il cède immédiatement ses provinces",
+        "effects": {
+          "souverainete": -15,
+          "cooperation": -15,
+          "cohesion": 5,
+          "durabilite": 20
+        },
+        "feedback": "Création d'un précédent dangereux validant la modification des frontières par la force."
+      }
+    },
+    {
+      "id": "t2_053",
+      "tier": "etude_de_cas",
+      "weight": 10,
+      "speaker": "Médiateur en Colombie",
+      "prompt": "Après 50 ans de guérilla des FARC, un accord de paix est signé mais doit être validé par la population.",
+      "pedagogy": {
+        "jalon_programme": "Axe 2 : Sortir d'une guerre civile — Les accords de paix en Colombie (2016)",
+        "notions": [
+          "Désarmement, démobilisation, réinsertion (DDR)",
+          "Justice transitionnelle",
+          "Référendum"
+        ],
+        "a_retenir_copie": "Les accords de La Havane (2016) mettent fin à 52 ans de conflit avec les FARC grâce à une justice transitionnelle (JEP) et des programmes de développement rural."
+      },
+      "left": {
+        "label": "Maintenir l'accord en intégrant les amendements des opposants",
+        "effects": {
+          "souverainete": -5,
+          "cooperation": 10,
+          "cohesion": 15,
+          "durabilite": -15
+        },
+        "feedback": "Persévérance diplomatique récompensée par le prix Nobel de la paix 2016 attribué à Juan Manuel Santos."
+      },
+      "right": {
+        "label": "Reprendre l'offensive militaire totale après le rejet initial du référendum",
+        "effects": {
+          "souverainete": 10,
+          "cooperation": -10,
+          "cohesion": -15,
+          "durabilite": 10
+        },
+        "feedback": "Replongée dans une guerre asymétrique interminable."
+      }
+    },
+    {
+      "id": "t2_054",
+      "tier": "etude_de_cas",
+      "weight": 10,
+      "speaker": "Ambassadeur au Moyen-Orient",
+      "prompt": "Plusieurs États arabes proposent de normaliser leurs relations diplomatiques et économiques avec Israël.",
+      "pedagogy": {
+        "jalon_programme": "Objet conclusif : Le Moyen-Orient — Les accords d'Abraham (2020)",
+        "notions": [
+          "Normalisation",
+          "Recomposition régionale",
+          "Question palestinienne"
+        ],
+        "a_retenir_copie": "Signés en 2020 sous égide américaine, les accords d'Abraham normalisent les relations entre Israël et quatre pays arabes (Émirats, Bahreïn, Soudan, Maroc) en contournant le préalable palestinien."
+      },
+      "left": {
+        "label": "Signer des accords bilatéraux de coopération économique et sécuritaire",
+        "effects": {
+          "souverainete": 5,
+          "cooperation": 15,
+          "cohesion": -10,
+          "durabilite": -5
+        },
+        "feedback": "Création d'un front régional face à l'Iran, mais marginalisation de la question palestinienne qui reste explosive."
+      },
+      "right": {
+        "label": "Conditionner toute normalisation à la création effective d'un État palestinien",
+        "effects": {
+          "souverainete": -5,
+          "cooperation": -10,
+          "cohesion": 10,
+          "durabilite": 5
+        },
+        "feedback": "Fidélité à l'Initiative de paix arabe de 2002, au prix d'un gel diplomatique prolongé."
+      }
+    },
+    {
+      "id": "t2_055",
+      "tier": "etude_de_cas",
+      "weight": 10,
+      "speaker": "Négociateur nucléaire",
+      "prompt": "Une puissance régionale du Moyen-Orient enrichit de l'uranium à un niveau proche du seuil militaire.",
+      "pedagogy": {
+        "jalon_programme": "Objet conclusif : Le Moyen-Orient — L'accord sur le nucléaire iranien (JCPoA, 2015)",
+        "notions": [
+          "Non-prolifération",
+          "Inspection AIEA",
+          "Diplomatie multilatérale"
+        ],
+        "a_retenir_copie": "L'accord de Vienne de 2015 (JCPoA) encadre le programme nucléaire iranien en échange d'une levée des sanctions, avant d'être fragilisé par le retrait américain de 2018."
+      },
+      "left": {
+        "label": "Négocier un encadrement strict vérifié par l'AIEA contre la levée des sanctions",
+        "effects": {
+          "souverainete": -5,
+          "cooperation": 20,
+          "cohesion": 5,
+          "durabilite": -15
+        },
+        "feedback": "Succès de la diplomatie multilatérale (P5+1) qui retarde la prolifération par le contrôle technique."
+      },
+      "right": {
+        "label": "Rompre l'accord et imposer une campagne de « pression maximale »",
+        "effects": {
+          "souverainete": 15,
+          "cooperation": -20,
+          "cohesion": 0,
+          "durabilite": 5
+        },
+        "feedback": "Relance de l'enrichissement d'uranium et montée des tensions dans le golfe Persique."
+      }
+    },
+    {
+      "id": "t2_056",
+      "tier": "etude_de_cas",
+      "weight": 10,
+      "speaker": "Commissaire Truth & Reconciliation",
+      "prompt": "À la fin de l'Apartheid, le pays risque une guerre civile entre communautés.",
+      "pedagogy": {
+        "jalon_programme": "Axe 2 : Réconciliation nationale — La Commission Vérité et Réconciliation (Afrique du Sud, 1995)",
+        "notions": [
+          "Justice restaurative",
+          "Nelson Mandela / Desmond Tutu",
+          "Réconciliation nationale"
+        ],
+        "a_retenir_copie": "Dirigée par Desmond Tutu sous la présidence de Nelson Mandela, la Commission Vérité et Réconciliation privilégie l'aveu public et le pardon sur la vengeance pour éviter la guerre civile."
+      },
+      "left": {
+        "label": "Créer une Commission Vérité et Réconciliation conditionnant l'amnistie à l'aveu complet",
+        "effects": {
+          "souverainete": -5,
+          "cooperation": 10,
+          "cohesion": 20,
+          "durabilite": -20
+        },
+        "feedback": "Modèle mondial de justice restaurative permettant une transition démocratique pacifique."
+      },
+      "right": {
+        "label": "Organiser une épuration massive de l'ancien appareil d'État",
+        "effects": {
+          "souverainete": 10,
+          "cooperation": -10,
+          "cohesion": -20,
+          "durabilite": 15
+        },
+        "feedback": "Risque élevé de basculement dans une guerre civile raciale."
+      }
+    },
+    {
+      "id": "t2_057",
+      "tier": "etude_de_cas",
+      "weight": 10,
+      "speaker": "Diplomate dans les Balkans",
+      "prompt": "La guerre de Bosnie fait rage depuis trois ans malgré le déploiement de Casques bleus impuissants.",
+      "pedagogy": {
+        "jalon_programme": "Axe 2 : De l'échec de l'ONU aux accords de Dayton (1995)",
+        "notions": [
+          "Nettoyage ethnique",
+          "Srebrenica",
+          "Médiation américaine"
+        ],
+        "a_retenir_copie": "Après le génocide de Srebrenica (juillet 1995), l'intervention de l'OTAN et la diplomatie américaine imposent les accords de Dayton (novembre 1995), mettant fin à la guerre de Bosnie."
+      },
+      "left": {
+        "label": "Combiner frappes aériennes ciblées de l'OTAN et conférence de paix contraignante",
+        "effects": {
+          "souverainete": 5,
+          "cooperation": 15,
+          "cohesion": 5,
+          "durabilite": -20
+        },
+        "feedback": "Arrêt des combats (accords de Dayton), même si le découpage institutionnel complexe fige les divisions ethniques."
+      },
+      "right": {
+        "label": "Maintenir l'embargo sur les armes et les négociations sans contrainte",
+        "effects": {
+          "souverainete": -5,
+          "cooperation": -10,
+          "cohesion": -15,
+          "durabilite": 20
+        },
+        "feedback": "Prolongation de l'impuissance internationale face aux massacres de civils."
+      }
+    },
+    {
+      "id": "t2_058",
+      "tier": "etude_de_cas",
+      "weight": 10,
+      "speaker": "Analyste Mer de Chine",
+      "prompt": "Une grande puissance poldérise des récifs coralliens et militarise des îlots en mer de Chine méridionale.",
+      "pedagogy": {
+        "jalon_programme": "Axe 1 : Nouvelles conflictualités maritimes et stratégie du fait accompli",
+        "notions": [
+          "Stratégie du salami",
+          "ZEE",
+          "Cour permanente d'arbitrage"
+        ],
+        "a_retenir_copie": "En mer de Chine méridionale, Pékin pratique la « stratégie du salami » (grignotage progressif sans déclencher de guerre ouverte) et rejette l'arbitrage de La Haye de 2016."
+      },
+      "left": {
+        "label": "Mener des opérations de liberté de navigation (FONOP) avec les alliés régionaux",
+        "effects": {
+          "souverainete": 5,
+          "cooperation": 15,
+          "cohesion": 0,
+          "durabilite": -15
+        },
+        "feedback": "Contestation juridique et navale du fait accompli sans franchir le seuil du conflit armé."
+      },
+      "right": {
+        "label": "Accepter la souveraineté de fait pour préserver les liens commerciaux",
+        "effects": {
+          "souverainete": -15,
+          "cooperation": 5,
+          "cohesion": 5,
+          "durabilite": 5
+        },
+        "feedback": "Érosion du droit international de la mer (UNCLOS) au profit du rapport de force."
+      }
+    },
+    {
+      "id": "t2_059",
+      "tier": "etude_de_cas",
+      "weight": 10,
+      "speaker": "Envoyé dans la Corne de l'Afrique",
+      "prompt": "La piraterie maritime explose au large de la Somalie, menaçant la route maritime de Suez.",
+      "pedagogy": {
+        "jalon_programme": "Axe 2 : La coopération militaire internationale contre les menaces non étatiques (Opération Atalante)",
+        "notions": [
+          "Piraterie maritime",
+          "État failli",
+          "Coopération navale"
+        ],
+        "a_retenir_copie": "À partir de 2008, l'opération européenne Atalante et des missions internationales (incluant la Chine et la Russie) coopèrent avec succès contre la piraterie somalienne."
+      },
+      "left": {
+        "label": "Lancer une coalition navale internationale d'escorte et de surveillance",
+        "effects": {
+          "souverainete": -5,
+          "cooperation": 20,
+          "cohesion": 5,
+          "durabilite": -15
+        },
+        "feedback": "Exemple rare de coopération militaire efficace entre grandes puissances rivales face à un intérêt commun."
+      },
+      "right": {
+        "label": "Laisser les armateurs privés armer eux-mêmes leurs navires marchands",
+        "effects": {
+          "souverainete": 5,
+          "cooperation": -10,
+          "cohesion": -5,
+          "durabilite": 10
+        },
+        "feedback": "Privatisation de la sécurité maritime avec des risques d'incidents incontrôlés."
+      }
+    },
+    {
+      "id": "t2_060",
+      "tier": "etude_de_cas",
+      "weight": 10,
+      "speaker": "Conseiller diplomatie",
+      "prompt": "Un pays bloque l'entrée de deux voisins dans une alliance défensive pour monnayer des concessions.",
+      "pedagogy": {
+        "jalon_programme": "Axe 2 : Le fonctionnement des alliances militaires (OTAN)",
+        "notions": [
+          "Règle du consensus",
+          "Sécurité collective régionale",
+          "Élargissement"
+        ],
+        "a_retenir_copie": "L'élargissement de l'OTAN (Finlande en 2023, Suède en 2024) illustre la relance des alliances défensives face au retour de la menace militaire en Europe."
+      },
+      "left": {
+        "label": "Négocier des garanties sécuritaires pour obtenir l'unanimité",
+        "effects": {
+          "souverainete": -5,
+          "cooperation": 15,
+          "cohesion": 5,
+          "durabilite": -10
+        },
+        "feedback": "Préservation de la cohésion de l'alliance grâce au compromis diplomatique."
+      },
+      "right": {
+        "label": "Créer des accords bilatéraux parallèles en contournant l'alliance",
+        "effects": {
+          "souverainete": 10,
+          "cooperation": -10,
+          "cohesion": 0,
+          "durabilite": 0
+        },
+        "feedback": "Solution transitoire qui affaiblit la crédibilité collective de l'organisation."
+      }
+    },
+    {
+      "id": "t2_061",
+      "tier": "etude_de_cas",
+      "weight": 10,
+      "speaker": "Spécialiste désarmement",
+      "prompt": "Des mines antipersonnel et armes à sous-munitions continuent de tuer des civils des décennies après les guerres.",
+      "pedagogy": {
+        "jalon_programme": "Axe 2 : Le désarmement humanitaire et le rôle des ONG (Traité d'Ottawa, 1997)",
+        "notions": [
+          "Traité d'Ottawa",
+          "Diplomatie citoyenne",
+          "Désarmement"
+        ],
+        "a_retenir_copie": "La convention d'Ottawa (1997) interdisant les mines antipersonnel est le fruit d'une alliance inédite entre ONG (ICBL, prix Nobel de la paix 1997) et États moyens."
+      },
+      "left": {
+        "label": "Signer et ratifier le traité d'interdiction et financer le déminage",
+        "effects": {
+          "souverainete": -10,
+          "cooperation": 15,
+          "cohesion": 10,
+          "durabilite": -10
+        },
+        "feedback": "Progrès majeur du droit humanitaire, même si certaines grandes puissances (États-Unis, Russie, Chine) refusent de signer."
+      },
+      "right": {
+        "label": "Conserver ces armes dans vos arsenaux au nom de la défense des frontières",
+        "effects": {
+          "souverainete": 15,
+          "cooperation": -15,
+          "cohesion": -5,
+          "durabilite": 5
+        },
+        "feedback": "Primat de la logique militaire sur la protection à long terme des populations civiles."
+      }
+    },
+    {
+      "id": "t2_062",
+      "tier": "etude_de_cas",
+      "weight": 10,
+      "speaker": "Analyste Moyen-Orient",
+      "prompt": "Au Yémen, une guerre civile s'internationalise avec l'intervention de puissances régionales rivales.",
+      "pedagogy": {
+        "jalon_programme": "Objet conclusif : Le Moyen-Orient — La guerre au Yémen et les rivalités régionales",
+        "notions": [
+          "Guerre par procuration",
+          "Crise humanitaire",
+          "Rivalité Iran / Arabie saoudite"
+        ],
+        "a_retenir_copie": "Depuis 2014, le conflit au Yémen illustre l'imbrication entre guerre civile, intervention militaire extérieure et rivalité hégémonique entre Riyad et Téhéran."
+      },
+      "left": {
+        "label": "Appuyer une médiation régionale (comme l'accord Iran-Arabie saoudite de 2023)",
+        "effects": {
+          "souverainete": -5,
+          "cooperation": 15,
+          "cohesion": 10,
+          "durabilite": -15
+        },
+        "feedback": "Désescalade régionale favorisée par la médiation de nouveaux acteurs diplomatiques (ex. : Chine en 2023)."
+      },
+      "right": {
+        "label": "Intensifier les livraisons d'armes aux belligérants",
+        "effects": {
+          "souverainete": 5,
+          "cooperation": -15,
+          "cohesion": -10,
+          "durabilite": 15
+        },
+        "feedback": "Aggravation de l'une des pires crises humanitaires du XXIe siècle."
+      }
+    },
+    {
+      "id": "t2_063",
+      "tier": "etude_de_cas",
+      "weight": 10,
+      "speaker": "Directeur du Renseignement",
+      "prompt": "Une campagne massive de manipulation électorale par faux comptes numériques vise votre démocratie.",
+      "pedagogy": {
+        "jalon_programme": "Axe 1 : La guerre informationnelle et cognitive",
+        "notions": [
+          "Ingérence numérique",
+          "Guerre cognitive",
+          "Résilience démocratique"
+        ],
+        "a_retenir_copie": "L'espace informationnel est devenu un champ de conflictualité à part entière où les acteurs cherchent à polariser les sociétés sans tir d'arme."
+      },
+      "left": {
+        "label": "Créer une agence publique de détection des ingérences numériques (type VIGINUM)",
+        "effects": {
+          "souverainete": 10,
+          "cooperation": 5,
+          "cohesion": 10,
+          "durabilite": -20
+        },
+        "feedback": "Renforcement de la souveraineté numérique et de la transparence démocratique."
+      },
+      "right": {
+        "label": "Censurer préventivement l'ensemble des réseaux sociaux étrangers",
+        "effects": {
+          "souverainete": 15,
+          "cooperation": -15,
+          "cohesion": -20,
+          "durabilite": 15
+        },
+        "feedback": "Réponse autoritaire qui porte atteinte aux libertés fondamentales et fracture la cohésion nationale."
+      }
+    },
+    {
+      "id": "t2_064",
+      "tier": "etude_de_cas",
+      "weight": 10,
+      "speaker": "Ambassadeur de l'Union africaine",
+      "prompt": "Un coup d'État militaire renverse un président élu dans un pays d'Afrique de l'Ouest.",
+      "pedagogy": {
+        "jalon_programme": "Axe 2 : Les organisations régionales dans le maintien de la paix (UA, CEDEAO)",
+        "notions": [
+          "Architecture africaine de paix et de sécurité",
+          "Sanctions régionales",
+          "Souverainisme"
+        ],
+        "a_retenir_copie": "La CEDEAO et l'Union africaine tentent d'imposer des normes démocratiques par des sanctions, mais se heurtent au rejet populaire des ingérences et à la création d'alliances concurrentes (AES)."
+      },
+      "left": {
+        "label": "Imposer des sanctions ciblées et exiger un calendrier de transition civile",
+        "effects": {
+          "souverainete": -5,
+          "cooperation": 15,
+          "cohesion": -5,
+          "durabilite": -5
+        },
+        "feedback": "Défense des principes constitutionnels régionaux sans déclencher de guerre régionale."
+      },
+      "right": {
+        "label": "Lancer une intervention militaire régionale immédiate",
+        "effects": {
+          "souverainete": 10,
+          "cooperation": -10,
+          "cohesion": -15,
+          "durabilite": 10
+        },
+        "feedback": "Risque d'embrasement régional et de ralliement des populations derrière les juntes militaires."
+      }
+    },
+    {
+      "id": "t2_065",
+      "tier": "etude_de_cas",
+      "weight": 10,
+      "speaker": "Négociateur sur l'eau",
+      "prompt": "Un grand barrage construit en amont menace de réduire le débit d'un fleuve vital pour deux pays en aval.",
+      "pedagogy": {
+        "jalon_programme": "Objet conclusif / Axe 1 : L'eau, enjeu géopolitique et source de conflits (« guerres de l'eau »)",
+        "notions": [
+          "Hydro-diplomatie",
+          "Barrage de la Renaissance (GERD)",
+          "Stress hydrique"
+        ],
+        "a_retenir_copie": "Au Moyen-Orient (Tigre et Euphrate, Jourdain) comme sur le Nil, le contrôle de l'eau est un levier de puissance majeur pouvant mener au conflit ou à l'hydro-diplomatie."
+      },
+      "left": {
+        "label": "Négocier un traité de partage des débits et de gestion conjointe du barrage",
+        "effects": {
+          "souverainete": -10,
+          "cooperation": 20,
+          "cohesion": 5,
+          "durabilite": -10
+        },
+        "feedback": "L'hydro-diplomatie transforme une ressource rare en vecteur de coopération régionale (ex. : traité de l'Indus de 1960)."
+      },
+      "right": {
+        "label": "Menacer de bombarder l'ouvrage avant sa mise en eau",
+        "effects": {
+          "souverainete": 15,
+          "cooperation": -20,
+          "cohesion": 5,
+          "durabilite": 0
+        },
+        "feedback": "Escalade militaire autour d'une ressource vitale."
+      }
+    },
+    {
+      "id": "t2_066",
+      "tier": "etude_de_cas",
+      "weight": 10,
+      "speaker": "Procureur de la CPI",
+      "prompt": "Vous émettez un mandat d'arrêt international contre un chef d'État en exercice pour crimes de guerre.",
+      "pedagogy": {
+        "jalon_programme": "Axe 2 : Les limites de la Cour pénale internationale (CPI)",
+        "notions": [
+          "Compétence universelle",
+          "Statut de Rome",
+          "Realpolitik"
+        ],
+        "a_retenir_copie": "La CPI ne dispose pas de force de police propre et dépend de la coopération des États membres pour exécuter ses mandats, tandis que les grandes puissances (États-Unis, Chine, Russie) ne l'ont pas ratifiée."
+      },
+      "left": {
+        "label": "Maintenir le mandat pour affirmer l'universalité du droit pénal",
+        "effects": {
+          "souverainete": -5,
+          "cooperation": 10,
+          "cohesion": 10,
+          "durabilite": -10
+        },
+        "feedback": "Isolement diplomatique du dirigeant visé, même si son arrestation immédiate reste improbable."
+      },
+      "right": {
+        "label": "Suspendre les poursuites pour faciliter des négociations de paix",
+        "effects": {
+          "souverainete": 5,
+          "cooperation": 5,
+          "cohesion": -10,
+          "durabilite": 0
+        },
+        "feedback": "Dilemme classique entre exigence de justice et urgence de la paix."
+      }
+    },
+    {
+      "id": "t2_067",
+      "tier": "etude_de_cas",
+      "weight": 10,
+      "speaker": "Stratège spatial",
+      "prompt": "Une puissance détruit l'un de ses propres satellites en orbite par un tir de missile antisatellite (ASAT).",
+      "pedagogy": {
+        "jalon_programme": "Axe 1 : La militarisation des nouveaux espaces (espace extra-atmosphérique)",
+        "notions": [
+          "Arsenalisation de l'espace",
+          "Débris spatiaux",
+          "Traité de l'espace (1967)"
+        ],
+        "a_retenir_copie": "L'espace est devenu un milieu de conflictualité stratégique où la destruction des satellites de communication et d'observation peut paralyser une armée moderne."
+      },
+      "left": {
+        "label": "Promouvoir un moratoire international sur les essais de missiles antisatellites",
+        "effects": {
+          "souverainete": -5,
+          "cooperation": 15,
+          "cohesion": 5,
+          "durabilite": -10
+        },
+        "feedback": "Protection des biens communs orbitaux contre la prolifération des débris (syndrome de Kessler)."
+      },
+      "right": {
+        "label": "Développer vos propres armes antisatellites offensives",
+        "effects": {
+          "souverainete": 15,
+          "cooperation": -15,
+          "cohesion": 0,
+          "durabilite": 0
+        },
+        "feedback": "Relance d'une course aux armements dans l'espace extra-atmosphérique."
+      }
+    },
+    {
+      "id": "t2_068",
+      "tier": "etude_de_cas",
+      "weight": 10,
+      "speaker": "Amiral sous-marinier",
+      "prompt": "Des câbles sous-marins de télécommunication sont sectionnés en mer Baltique près de vos côtes.",
+      "pedagogy": {
+        "jalon_programme": "Axe 1 : La conflictualité dans les fonds marins (guerre hybride)",
+        "notions": [
+          "Infrastructures critiques",
+          "Guerre des fonds marins",
+          "Zone grise"
+        ],
+        "a_retenir_copie": "98 % des communications intercontinentales transitent par des câbles sous-marins, devenus des cibles privilégiées des actions hybrides sous le seuil de la guerre."
+      },
+      "left": {
+        "label": "Déployer des drones sous-marins de surveillance et mutualiser la protection",
+        "effects": {
+          "souverainete": 10,
+          "cooperation": 10,
+          "cohesion": 0,
+          "durabilite": -15
+        },
+        "feedback": "Sécurisation des infrastructures critiques par la coopération navale."
+      },
+      "right": {
+        "label": "Arraisonner immédiatement des navires civils soupçonnés sans preuve formelle",
+        "effects": {
+          "souverainete": 10,
+          "cooperation": -15,
+          "cohesion": 5,
+          "durabilite": 0
+        },
+        "feedback": "Risque d'escalade juridique et navale en haute mer."
+      }
+    },
+    {
+      "id": "t2_069",
+      "tier": "etude_de_cas",
+      "weight": 10,
+      "speaker": "Diplomatique Asie-Pacifique",
+      "prompt": "Les tensions montent dans le détroit de Taïwan entre manœuvres militaires et dissuasion stratégique.",
+      "pedagogy": {
+        "jalon_programme": "Axe 1 : Les foyers de tensions contemporains — Le détroit de Taïwan",
+        "notions": [
+          "Ambiguïté stratégique",
+          "Statu quo",
+          "Semi-conducteurs"
+        ],
+        "a_retenir_copie": "Le détroit de Taïwan concentre rivalité hégémonique sino-américaine, souveraineté territoriale et dépendance mondiale aux semi-conducteurs."
+      },
+      "left": {
+        "label": "Maintenir l'ambiguïté stratégique et appeler au respect du statu quo",
+        "effects": {
+          "souverainete": 0,
+          "cooperation": 10,
+          "cohesion": 5,
+          "durabilite": -10
+        },
+        "feedback": "Dissuasion équilibrée visant à décourager toute modification unilatérale du statu quo par la force."
+      },
+      "right": {
+        "label": "Rompre officiellement le statu quo diplomatique",
+        "effects": {
+          "souverainete": 10,
+          "cooperation": -20,
+          "cohesion": 0,
+          "durabilite": 5
+        },
+        "feedback": "Déclenchement quasi certain d'une crise militaire majeure dans le Pacifique."
+      }
+    },
+    {
+      "id": "t2_070",
+      "tier": "etude_de_cas",
+      "weight": 10,
+      "speaker": "Ministre des Finances",
+      "prompt": "Vous gelez les avoirs de la banque centrale d'un État agresseur déposés dans vos institutions.",
+      "pedagogy": {
+        "jalon_programme": "Axe 1 : La guerre économique et financière (Weaponized interdependence)",
+        "notions": [
+          "Sanctions financières",
+          "Extraterritorialité",
+          "Système SWIFT"
+        ],
+        "a_retenir_copie": "L'utilisation des réseaux financiers mondiaux (dollar, SWIFT) comme arme géopolitique permet de frapper un adversaire sans intervention militaire mais pousse d'autres États à contourner le système occidental."
+      },
+      "left": {
+        "label": "Coordonner les sanctions financières avec les principales places mondiales",
+        "effects": {
+          "souverainete": 5,
+          "cooperation": 15,
+          "cohesion": 5,
+          "durabilite": -20
+        },
+        "feedback": "Efficacité maximale des sanctions lorsqu'elles sont multilatérales."
+      },
+      "right": {
+        "label": "Imposer des sanctions secondaires unilatérales à vos propres alliés",
+        "effects": {
+          "souverainete": 15,
+          "cooperation": -20,
+          "cohesion": 0,
+          "durabilite": 5
+        },
+        "feedback": "L'extraterritorialité du droit crée de vives tensions avec les partenaires commerciaux."
+      }
+    },
+    {
+      "id": "t2_071",
+      "tier": "etude_de_cas",
+      "weight": 10,
+      "speaker": "Représentante des femmes pour la paix",
+      "prompt": "Une négociation de paix exclut totalement les femmes et les organisations locales de la table.",
+      "pedagogy": {
+        "jalon_programme": "Axe 2 : La résolution 1325 de l'ONU (2000) — Femmes, paix et sécurité",
+        "notions": [
+          "Résolution 1325",
+          "Inclusion",
+          "Durabilité des accords"
+        ],
+        "a_retenir_copie": "Adoptée en 2000 sous Kofi Annan, la résolution 1325 du Conseil de sécurité reconnaît le rôle essentiel des femmes dans la prévention des conflits et la consolidation de la paix."
+      },
+      "left": {
+        "label": "Intégrer des quotas de représentantes de la société civile aux négociations",
+        "effects": {
+          "souverainete": -5,
+          "cooperation": 10,
+          "cohesion": 15,
+          "durabilite": -15
+        },
+        "feedback": "Les études montrent qu'un accord de paix intégrant la société civile et les femmes a une probabilité nettement plus élevée de durer."
+      },
+      "right": {
+        "label": "Laisser uniquement les chefs militaires négocier entre eux",
+        "effects": {
+          "souverainete": 10,
+          "cooperation": -5,
+          "cohesion": -15,
+          "durabilite": 10
+        },
+        "feedback": "Accord limité au partage des postes entre élites armées, souvent fragile."
+      }
+    },
+    {
+      "id": "t2_072",
+      "tier": "etude_de_cas",
+      "weight": 10,
+      "speaker": "Analyste Moyen-Orient",
+      "prompt": "Après la chute d'un régime autoritaire en Irak en 2003, l'administration provisoire dissout toute l'armée et l'administration.",
+      "pedagogy": {
+        "jalon_programme": "Objet conclusif : La guerre d'Irak de 2003 et ses conséquences",
+        "notions": [
+          "Débaasification",
+          "Effondrement de l'État",
+          "Insurrection"
+        ],
+        "a_retenir_copie": "En 2003, la dissolution de l'armée irakienne et la « débaasification » jettent des centaines de milliers d'hommes armés dans l'insurrection et favorisent l'essor d'Al-Qaïda en Irak puis de Daech."
+      },
+      "left": {
+        "label": "Conserver les cadres administratifs et réformer progressivement l'armée",
+        "effects": {
+          "souverainete": -5,
+          "cooperation": 10,
+          "cohesion": 15,
+          "durabilite": -15
+        },
+        "feedback": "Préservation de la continuité de l'État pour éviter le chaos sécuritaire."
+      },
+      "right": {
+        "label": "Dissoudre immédiatement toutes les structures de l'ancien État",
+        "effects": {
+          "souverainete": 10,
+          "cooperation": -10,
+          "cohesion": -20,
+          "durabilite": 15
+        },
+        "feedback": "Erreur historique majeure de la Coalition provisoire en Irak (2003) menant à la guerre civile."
+      }
+    },
+    {
+      "id": "t2_073",
+      "tier": "etude_de_cas",
+      "weight": 10,
+      "speaker": "Ministre de l'Intérieur",
+      "prompt": "Des citoyens radicalisés partent combattre dans une zone de guerre étrangère puis cherchent à revenir.",
+      "pedagogy": {
+        "jalon_programme": "Axe 1 : Le terrorisme djihadiste et le phénomène des combattants étrangers",
+        "notions": [
+          "Djihadisme transnational",
+          "Déradicalisation",
+          "Sécurité intérieure"
+        ],
+        "a_retenir_copie": "Le phénomène des combattants étrangers (foreign fighters) relie directement les foyers de guerre du Moyen-Orient à la sécurité intérieure des États européens."
+      },
+      "left": {
+        "label": "Rapatrier sous contrôle judiciaire strict et juger sur le territoire national",
+        "effects": {
+          "souverainete": 5,
+          "cooperation": 10,
+          "cohesion": -10,
+          "durabilite": -5
+        },
+        "feedback": "Application de l'État de droit et maîtrise sécuritaire par la justice nationale."
+      },
+      "right": {
+        "label": "Les déchoir de leur nationalité et les laisser dans des camps instables",
+        "effects": {
+          "souverainete": 10,
+          "cooperation": -15,
+          "cohesion": 10,
+          "durabilite": -5
+        },
+        "feedback": "Soulagement politique à court terme mais risque d'évasion et de réactivation des réseaux terroristes."
+      }
+    },
+    {
+      "id": "t2_074",
+      "tier": "etude_de_cas",
+      "weight": 10,
+      "speaker": "Diplomate climat-sécurité",
+      "prompt": "Une sécheresse prolongée dans un bassin fragile déclenche des affrontements entre éleveurs et agriculteurs.",
+      "pedagogy": {
+        "jalon_programme": "Axe 1 / Thème 5 : Les facteurs environnementaux des conflits",
+        "notions": [
+          "Multiplicateur de menaces",
+          "Conflits d'usage",
+          "Sécurité environnementale"
+        ],
+        "a_retenir_copie": "Le changement climatique agit comme un « multiplicateur de menaces » qui exacerbe les tensions foncières et communautaires dans les États fragiles (ex. : Darfour, Sahel)."
+      },
+      "left": {
+        "label": "Financer des projets d'adaptation agricole et de médiation foncière",
+        "effects": {
+          "souverainete": -5,
+          "cooperation": 10,
+          "cohesion": 15,
+          "durabilite": -15
+        },
+        "feedback": "Prévention structurelle des conflits par la gestion partagée des ressources."
+      },
+      "right": {
+        "label": "Envoyer uniquement des unités anti-émeutes pour réprimer les troubles",
+        "effects": {
+          "souverainete": 10,
+          "cooperation": -5,
+          "cohesion": -15,
+          "durabilite": 10
+        },
+        "feedback": "Traitement purement répressif d'une crise écologique et sociale."
+      }
+    },
+    {
+      "id": "t2_075",
+      "tier": "etude_de_cas",
+      "weight": 10,
+      "speaker": "Secrétaire général de l'ONU",
+      "prompt": "La paralysie répétée du Conseil de sécurité par le droit de veto suscite des appels à réformer l'ONU.",
+      "pedagogy": {
+        "jalon_programme": "Axe 2 : Les défis de la réforme du Conseil de sécurité de l'ONU",
+        "notions": [
+          "Membres permanents (P5)",
+          "Droit de veto",
+          "Représentativité"
+        ],
+        "a_retenir_copie": "Héritée des rapports de force de 1945, la composition des 5 membres permanents (États-Unis, Russie, Chine, France, Royaume-Uni) est contestée par les puissances émergentes (Inde, Brésil, Afrique)."
+      },
+      "left": {
+        "label": "Encadrer l'usage du veto en cas d'atrocités de masse et élargir le Conseil",
+        "effects": {
+          "souverainete": -10,
+          "cooperation": 20,
+          "cohesion": 5,
+          "durabilite": -10
+        },
+        "feedback": "Initiative portée notamment par la France et le Mexique pour redonner légitimité et efficacité au multilatéralisme."
+      },
+      "right": {
+        "label": "Conserver strictement le statu quo institutionnel de 1945",
+        "effects": {
+          "souverainete": 15,
+          "cooperation": -15,
+          "cohesion": 0,
+          "durabilite": 0
+        },
+        "feedback": "Préservation des privilèges des P5 au risque de marginaliser l'ONU face aux nouvelles coalitions."
+      }
+    },
+    {
+      "id": "t2_076",
+      "tier": "soupape",
+      "weight": 8,
+      "speaker": "Médiateur neutre",
+      "conditions": {
+        "gauge_thresholds": [
+          {
+            "gauge_id": "cooperation",
+            "max": 25
+          }
+        ]
+      },
+      "prompt": "Alerte diplomatique : votre isolement international atteint un seuil critique. Une puissance neutre propose ses bons offices.",
+      "pedagogy": {
+        "jalon_programme": "Axe 2 : Les modes pacifiques de règlement des différends (article 33 de la Charte ONU)",
+        "notions": [
+          "Bons offices",
+          "Médiation",
+          "Neutralité"
+        ],
+        "a_retenir_copie": "La diplomatie discrète d'États neutres (Suisse, Norvège, Oman, Qatar) permet de rétablir le dialogue lorsque les canaux officiels sont rompus."
+      },
+      "left": {
+        "label": "Accepter la médiation secrète pour relancer le dialogue",
+        "effects": {
+          "souverainete": -5,
+          "cooperation": 25,
+          "cohesion": -10,
+          "durabilite": -10
+        },
+        "feedback": "Détente diplomatique immédiate qui éloigne le risque d'encerclement."
+      },
+      "right": {
+        "label": "Refuser toute médiation par fierté nationale",
+        "effects": {
+          "souverainete": 10,
+          "cooperation": -10,
+          "cohesion": 5,
+          "durabilite": -5
+        },
+        "feedback": "Persistance dans l'isolement diplomatique."
+      }
+    },
+    {
+      "id": "t2_077",
+      "tier": "soupape",
+      "weight": 8,
+      "speaker": "Conseiller parlementaire",
+      "conditions": {
+        "gauge_thresholds": [
+          {
+            "gauge_id": "cohesion",
+            "max": 25
+          }
+        ]
+      },
+      "prompt": "Alerte intérieure : la population est épuisée par l'effort sécuritaire et les tensions sociales menacent l'unité nationale.",
+      "pedagogy": {
+        "jalon_programme": "Axe 1 : La trinité de Clausewitz — Le moral du peuple",
+        "notions": [
+          "Front intérieur",
+          "Consentement démocratique",
+          "Cohésion nationale"
+        ],
+        "a_retenir_copie": "Dans la trinité de Clausewitz (peuple, armée, gouvernement), l'effondrement du soutien populaire paralyse toute capacité stratégique de l'État."
+      },
+      "left": {
+        "label": "Organiser une conférence nationale et alléger la pression sur les ménages",
+        "effects": {
+          "souverainete": -10,
+          "cooperation": 5,
+          "cohesion": 25,
+          "durabilite": -15
+        },
+        "feedback": "Restauration du pacte civique et apaisement du front intérieur."
+      },
+      "right": {
+        "label": "Restreindre les libertés publiques pour maintenir l'ordre",
+        "effects": {
+          "souverainete": 10,
+          "cooperation": -10,
+          "cohesion": -10,
+          "durabilite": 5
+        },
+        "feedback": "Risque de rupture démocratique grave."
+      }
+    },
+    {
+      "id": "t2_078",
+      "tier": "soupape",
+      "weight": 8,
+      "speaker": "Ministre du Budget",
+      "conditions": {
+        "gauge_thresholds": [
+          {
+            "gauge_id": "durabilite",
+            "max": 25
+          }
+        ]
+      },
+      "prompt": "Alerte budgétaire et matérielle : vos réserves financières et militaires sont exsangues après des années de crise.",
+      "pedagogy": {
+        "jalon_programme": "Axe 1 / Axe 2 : Le coût économique des guerres et les dividendes de la paix",
+        "notions": [
+          "Dividendes de la paix",
+          "Épuisement financier",
+          "Désarmement"
+        ],
+        "a_retenir_copie": "L'épuisement financier est un facteur historique majeur de fin des conflits (ex. : fin de la guerre de Sept Ans en 1763 ou effondrement de l'URSS en 1991)."
+      },
+      "left": {
+        "label": "Réduire les déploiements extérieurs et négocier une trêve économique",
+        "effects": {
+          "souverainete": -15,
+          "cooperation": 5,
+          "cohesion": -10,
+          "durabilite": 25
+        },
+        "feedback": "Reconstitution des marges de manœuvre budgétaires et matérielles."
+      },
+      "right": {
+        "label": "Financer l'effort par l'émission monétaire massive",
+        "effects": {
+          "souverainete": 5,
+          "cooperation": -5,
+          "cohesion": -15,
+          "durabilite": 10
+        },
+        "feedback": "Inflation galopante qui déstabilise la société."
+      }
+    },
+    {
+      "id": "t2_079",
+      "tier": "soupape",
+      "weight": 8,
+      "speaker": "Chef d'état-major",
+      "conditions": {
+        "gauge_thresholds": [
+          {
+            "gauge_id": "souverainete",
+            "max": 25
+          }
+        ]
+      },
+      "prompt": "Alerte souveraineté : vos concessions successives fragilisent votre crédibilité stratégique auprès de vos alliés et rivaux.",
+      "pedagogy": {
+        "jalon_programme": "Axe 1 : La crédibilité de la dissuasion",
+        "notions": [
+          "Crédibilité stratégique",
+          "Autonomie stratégique",
+          "Souveraineté"
+        ],
+        "a_retenir_copie": "La paix durable exige un équilibre entre ouverture diplomatique et crédibilité défensive afin de ne pas encourager l'agression."
+      },
+      "left": {
+        "label": "Moderniser vos capacités de défense autonome et réaffirmer vos lignes rouges",
+        "effects": {
+          "souverainete": 25,
+          "cooperation": -10,
+          "cohesion": 5,
+          "durabilite": -15
+        },
+        "feedback": "Restauration de la crédibilité stratégique sans tomber dans la provocation."
+      },
+      "right": {
+        "label": "Déléguer entièrement votre défense à une puissance protectrice",
+        "effects": {
+          "souverainete": -10,
+          "cooperation": 10,
+          "cohesion": -5,
+          "durabilite": 10
+        },
+        "feedback": "Perte d'autonomie décisionnelle sur la scène internationale."
+      }
+    },
+    {
+      "id": "t2_080",
+      "tier": "soupape",
+      "weight": 8,
+      "speaker": "Conseiller constitutionnel",
+      "conditions": {
+        "gauge_thresholds": [
+          {
+            "gauge_id": "souverainete",
+            "min": 75
+          }
+        ]
+      },
+      "prompt": "Alerte hégémonie : votre posture ultra-souverainiste inquiète le monde et menace de provoquer une coalition contre vous.",
+      "pedagogy": {
+        "jalon_programme": "Axe 1 : L'hybris impériale et les coalitions d'équilibre",
+        "notions": [
+          "Hybris",
+          "Équilibre des puissances",
+          "Autolimitation"
+        ],
+        "a_retenir_copie": "L'histoire des relations internationales (Napoléon, Allemagne wilhelmienne) montre qu'une puissance sans autolimitation suscite automatiquement une coalition pour l'abattre."
+      },
+      "left": {
+        "label": "Annoncer un geste unilatéral de désescalade et rejoindre un traité multilatéral",
+        "effects": {
+          "souverainete": -20,
+          "cooperation": 20,
+          "cohesion": 0,
+          "durabilite": 0
+        },
+        "feedback": "Sagesse stratégique : rassurer les voisins pour désamorcer l'encerclement."
+      },
+      "right": {
+        "label": "Accélérer encore le réarmement pour intimider la coalition",
+        "effects": {
+          "souverainete": 10,
+          "cooperation": -15,
+          "cohesion": -5,
+          "durabilite": 5
+        },
+        "feedback": "Fuite en avant vers l'affrontement généralisé."
+      }
+    },
+    {
+      "id": "t2_081",
+      "tier": "soupape",
+      "weight": 8,
+      "speaker": "Secrétaire d'État aux Affaires européennes",
+      "conditions": {
+        "gauge_thresholds": [
+          {
+            "gauge_id": "cooperation",
+            "min": 75
+          }
+        ]
+      },
+      "prompt": "Alerte dépendance : vos engagements multilatéraux sont si nombreux que l'opinion juge l'État dépossédé de ses choix.",
+      "pedagogy": {
+        "jalon_programme": "Axe 2 : Les tensions entre gouvernance supranationale et souveraineté démocratique",
+        "notions": [
+          "Souveraineté partagée",
+          "Légitimité démocratique",
+          "Subsidiarité"
+        ],
+        "a_retenir_copie": "La construction d'institutions supranationales nécessite de préserver le consentement démocratique des peuples (principe de subsidiarité)."
+      },
+      "left": {
+        "label": "Réaffirmer le principe de subsidiarité et consulter le Parlement",
+        "effects": {
+          "souverainete": 15,
+          "cooperation": -20,
+          "cohesion": 10,
+          "durabilite": -5
+        },
+        "feedback": "Rééquilibrage sain entre coopération internationale et souveraineté démocratique."
+      },
+      "right": {
+        "label": "Transférer de nouvelles compétences régaliennes sans débat",
+        "effects": {
+          "souverainete": -15,
+          "cooperation": 10,
+          "cohesion": -15,
+          "durabilite": 10
+        },
+        "feedback": "Risque de crise souverainiste majeure."
+      }
+    },
+    {
+      "id": "t2_082",
+      "tier": "soupape",
+      "weight": 8,
+      "speaker": "Analyste stratégique",
+      "conditions": {
+        "gauge_thresholds": [
+          {
+            "gauge_id": "cohesion",
+            "min": 75
+          }
+        ]
+      },
+      "prompt": "Alerte unanimisme : la ferveur patriotique est telle que la population pousse le gouvernement vers l'aventure militaire.",
+      "pedagogy": {
+        "jalon_programme": "Axe 1 : Les passions populaires dans la trinité de Clausewitz",
+        "notions": [
+          "Fièvre nationaliste",
+          "Tempérance politique",
+          "Opinion publique"
+        ],
+        "a_retenir_copie": "Chez Clausewitz, le peuple est le siège des « passions » : le gouvernement doit parfois contenir l'ardeur belliqueuse de son propre camp (ex. : Bismarck en 1866)."
+      },
+      "left": {
+        "label": "Appeler à la retenue et privilégier une sortie diplomatique honorable",
+        "effects": {
+          "souverainete": 0,
+          "cooperation": 15,
+          "cohesion": -20,
+          "durabilite": 5
+        },
+        "feedback": "Courage politique : préserver la paix malgré la pression de la rue."
+      },
+      "right": {
+        "label": "Céder à la pression populaire et lancer une offensive",
+        "effects": {
+          "souverainete": 10,
+          "cooperation": -20,
+          "cohesion": 10,
+          "durabilite": -10
+        },
+        "feedback": "Guerre déclenchée par calcul politique intérieur."
+      }
+    },
+    {
+      "id": "t2_083",
+      "tier": "soupape",
+      "weight": 8,
+      "speaker": "Auditeur des comptes",
+      "conditions": {
+        "gauge_thresholds": [
+          {
+            "gauge_id": "durabilite",
+            "min": 75
+          }
+        ]
+      },
+      "prompt": "Alerte sous-investissement : à force d'économiser sur la défense et la diplomatie, vos capacités sont obsolètes.",
+      "pedagogy": {
+        "jalon_programme": "Axe 1 : La préparation stratégique en temps de paix (« Si vis pacem, para bellum »)",
+        "notions": [
+          "Préparation militaire",
+          "Capacités diplomatiques",
+          "Sous-investissement"
+        ],
+        "a_retenir_copie": "L'adage « Si vis pacem, para bellum » rappelle qu'un désarmement unilatéral excessif peut créer un vide stratégique dangereux."
+      },
+      "left": {
+        "label": "Réinvestir nos excédents dans la diplomatie préventive et la modernisation",
+        "effects": {
+          "souverainete": 10,
+          "cooperation": 10,
+          "cohesion": 0,
+          "durabilite": -20
+        },
+        "feedback": "Utilisation intelligente des ressources pour renforcer la stabilité."
+      },
+      "right": {
+        "label": "Continuer à thésauriser sans renforcer nos outils de sécurité",
+        "effects": {
+          "souverainete": -15,
+          "cooperation": -5,
+          "cohesion": 5,
+          "durabilite": 10
+        },
+        "feedback": "Vulnérabilité accrue face aux crises futures."
+      }
+    },
+    {
+      "id": "t2_084",
+      "tier": "soupape",
+      "weight": 10,
+      "speaker": "Négociateur des prisonniers",
+      "prompt": "Un échange de prisonniers de guerre et de civils détenus est proposé par l'intermédiaire d'un pays tiers.",
+      "pedagogy": {
+        "jalon_programme": "Axe 2 : Les mesures de confiance (Confidence-Building Measures)",
+        "notions": [
+          "Mesures de confiance",
+          "Droit humanitaire",
+          "Désescalade"
+        ],
+        "a_retenir_copie": "Les échanges de prisonniers et les trêves humanitaires constituent souvent les premiers pas concrets vers un cessez-le-feu durable."
+      },
+      "left": {
+        "label": "Accepter l'échange sous supervision de la Croix-Rouge",
+        "effects": {
+          "souverainete": -5,
+          "cooperation": 15,
+          "cohesion": 15,
+          "durabilite": -20
+        },
+        "feedback": "Création d'un climat minimal de confiance ouvrant la voie à des discussions politiques."
+      },
+      "right": {
+        "label": "Refuser tout contact tant que l'ennemi n'a pas capitulé",
+        "effects": {
+          "souverainete": 10,
+          "cooperation": -10,
+          "cohesion": -10,
+          "durabilite": 10
+        },
+        "feedback": "Durcissement du conflit au détriment des familles."
+      }
+    },
+    {
+      "id": "t2_085",
+      "tier": "soupape",
+      "weight": 10,
+      "speaker": "Ambassadeur à l'UNESCO",
+      "prompt": "Des monuments historiques majeurs sont menacés dans une zone de combat.",
+      "pedagogy": {
+        "jalon_programme": "Axe 2 / Thème 4 : La protection du patrimoine en temps de guerre (Convention de La Haye, 1954)",
+        "notions": [
+          "Convention de La Haye (1954)",
+          "Bouclier bleu",
+          "Crime de guerre culturel"
+        ],
+        "a_retenir_copie": "La convention de La Haye de 1954 protège les biens culturels en cas de conflit armé ; leur destruction intentionnelle est reconnue comme un crime de guerre par la CPI."
+      },
+      "left": {
+        "label": "Établir une zone démilitarisée autour des sites classés",
+        "effects": {
+          "souverainete": -5,
+          "cooperation": 10,
+          "cohesion": 5,
+          "durabilite": -5
+        },
+        "feedback": "Préservation de la mémoire commune indispensable à la réconciliation future."
+      },
+      "right": {
+        "label": "Utiliser les édifices historiques comme positions d'artillerie",
+        "effects": {
+          "souverainete": 10,
+          "cooperation": -15,
+          "cohesion": -5,
+          "durabilite": 5
+        },
+        "feedback": "Violation du droit international et destruction irréversible du patrimoine."
+      }
+    },
+    {
+      "id": "t2_086",
+      "tier": "soupape",
+      "weight": 10,
+      "speaker": "Chef de mission d'observation",
+      "prompt": "Une ligne de cessez-le-feu est régulièrement violée par des tirs isolés difficiles à attribuer.",
+      "pedagogy": {
+        "jalon_programme": "Axe 2 : Le contrôle des cessez-le-feu (OSCE, missions ONU)",
+        "notions": [
+          "Zone tampon",
+          "Observateurs internationaux",
+          "Gel du conflit"
+        ],
+        "a_retenir_copie": "Le déploiement d'observateurs neutres équipés de capteurs et drones permet d'objectiver les violations et d'éviter la reprise accidentelle de la guerre."
+      },
+      "left": {
+        "label": "Créer une commission militaire mixte de vérification sur le terrain",
+        "effects": {
+          "souverainete": -5,
+          "cooperation": 15,
+          "cohesion": 5,
+          "durabilite": -10
+        },
+        "feedback": "Mécanisme technique efficace pour désamorcer les incidents locaux."
+      },
+      "right": {
+        "label": "Riposter massivement à chaque coup de feu",
+        "effects": {
+          "souverainete": 10,
+          "cooperation": -15,
+          "cohesion": 5,
+          "durabilite": -5
+        },
+        "feedback": "Risque permanent de rupture générale du cessez-le-feu."
+      }
+    },
+    {
+      "id": "t2_087",
+      "tier": "soupape",
+      "weight": 10,
+      "speaker": "Ministre des Affaires étrangères",
+      "prompt": "Un traité de limitation des armements stratégiques arrive à expiration dans six mois.",
+      "pedagogy": {
+        "jalon_programme": "Axe 2 : Le contrôle des armements (Arms Control)",
+        "notions": [
+          "Maîtrise des armements",
+          "Vérification mutuelle",
+          "Stabilité stratégique"
+        ],
+        "a_retenir_copie": "Les traités de maîtrise des armements (TNP 1968, SALT, INF, New START) encadrent la compétition militaire même entre rivaux idéologiques."
+      },
+      "left": {
+        "label": "Prolonger le traité et ouvrir des négociations sur les nouvelles armes",
+        "effects": {
+          "souverainete": -5,
+          "cooperation": 15,
+          "cohesion": 5,
+          "durabilite": -10
+        },
+        "feedback": "Maintien de la prévisibilité stratégique."
+      },
+      "right": {
+        "label": "Laisser expirer le traité pour retrouver une liberté totale d'armement",
+        "effects": {
+          "souverainete": 15,
+          "cooperation": -15,
+          "cohesion": 0,
+          "durabilite": 0
+        },
+        "feedback": "Fin des inspections mutuelles et hausse de l'incertitude mondiale."
+      }
+    },
+    {
+      "id": "t2_088",
+      "tier": "soupape",
+      "weight": 10,
+      "speaker": "Directeur de l'Agence de développement",
+      "prompt": "Des millions de réfugiés fuient un conflit voisin, mettant sous pression les infrastructures des pays d'accueil.",
+      "pedagogy": {
+        "jalon_programme": "Axe 1 / Axe 2 : Les conséquences humaines des conflits (HCR)",
+        "notions": [
+          "Réfugiés",
+          "HCR",
+          "Partage du fardeau"
+        ],
+        "a_retenir_copie": "Le Haut-Commissariat des Nations unies pour les réfugiés (HCR) coordonne la protection des populations déplacées, enjeu majeur de stabilité régionale (ex. : Syrie, Ukraine)."
+      },
+      "left": {
+        "label": "Financer un fonds international de solidarité avec les pays d'accueil",
+        "effects": {
+          "souverainete": -5,
+          "cooperation": 15,
+          "cohesion": 5,
+          "durabilite": -15
+        },
+        "feedback": "Stabilisation régionale et respect de la Convention de Genève de 1951 sur les réfugiés."
+      },
+      "right": {
+        "label": "Fermer hermétiquement toutes les frontières sans aide humanitaire",
+        "effects": {
+          "souverainete": 10,
+          "cooperation": -15,
+          "cohesion": 5,
+          "durabilite": 5
+        },
+        "feedback": "Aggravation de la crise humanitaire aux portes du pays."
+      }
+    },
+    {
+      "id": "t2_089",
+      "tier": "soupape",
+      "weight": 10,
+      "speaker": "Conseiller cyber",
+      "prompt": "Une cyberattaque paralyse le système bancaire d'un État voisin qui vous accuse à tort.",
+      "pedagogy": {
+        "jalon_programme": "Axe 1 / Thème 6 : Le risque d'escalade par erreur d'attribution dans le cyberespace",
+        "notions": [
+          "Faux drapeau (False flag)",
+          "Crise cyber",
+          "Diplomatie technique"
+        ],
+        "a_retenir_copie": "Les opérations sous faux drapeau dans le cyberespace peuvent déclencher une crise diplomatique ou militaire entre deux États innocents."
+      },
+      "left": {
+        "label": "Partager vos données techniques d'enquête avec des experts indépendants",
+        "effects": {
+          "souverainete": -5,
+          "cooperation": 15,
+          "cohesion": 0,
+          "durabilite": -5
+        },
+        "feedback": "La transparence technique permet de déjouer la manipulation."
+      },
+      "right": {
+        "label": "Refuser de répondre et placer vos forces en alerte maximale",
+        "effects": {
+          "souverainete": 10,
+          "cooperation": -15,
+          "cohesion": 5,
+          "durabilite": -5
+        },
+        "feedback": "Risque d'escalade sur un malentendu stratégique."
+      }
+    },
+    {
+      "id": "t2_090",
+      "tier": "soupape",
+      "weight": 10,
+      "speaker": "Médiateur religieux et culturel",
+      "prompt": "Les lieux saints d'une ville disputée sont au cœur des tensions politiques et identitaires.",
+      "pedagogy": {
+        "jalon_programme": "Objet conclusif : Le Moyen-Orient — Jérusalem, enjeu symbolique et territorial",
+        "notions": [
+          "Lieux saints",
+          "Statu quo",
+          "Diplomatie religieuse"
+        ],
+        "a_retenir_copie": "La question de Jérusalem et des lieux saints (esplanade des Mosquées / mont du Temple) cristallise les dimensions identitaires et religieuses du conflit israélo-palestinien."
+      },
+      "left": {
+        "label": "Garantir le respect strict du statu quo et le libre accès des fidèles",
+        "effects": {
+          "souverainete": -5,
+          "cooperation": 10,
+          "cohesion": 10,
+          "durabilite": -10
+        },
+        "feedback": "Préservation d'un équilibre fragile indispensable à l'apaisement."
+      },
+      "right": {
+        "label": "Modifier unilatéralement le statut juridique des lieux saints",
+        "effects": {
+          "souverainete": 15,
+          "cooperation": -20,
+          "cohesion": -10,
+          "durabilite": 10
+        },
+        "feedback": "Déclenchement immédiat d'une embrasement régional."
+      }
+    },
+    {
+      "id": "t2_091",
+      "tier": "soupape",
+      "weight": 10,
+      "speaker": "Commissaire au commerce",
+      "prompt": "La guerre perturbe les exportations mondiales de céréales et d'engrais, menaçant les pays importateurs.",
+      "pedagogy": {
+        "jalon_programme": "Axe 1 / Axe 2 : L'arme alimentaire et les accords humanitaires (Initiative céréalière de la mer Noire, 2022)",
+        "notions": [
+          "Sécurité alimentaire",
+          "Médiation ONU-Turquie",
+          "Interdépendance mondiale"
+        ],
+        "a_retenir_copie": "Les conflits régionaux ont des répercussions géoéconomiques mondiales, nécessitant des accords sectoriels de sécurisation des flux vitaux."
+      },
+      "left": {
+        "label": "Négocier un corridor maritime sécurisé pour les navires céréaliers",
+        "effects": {
+          "souverainete": -5,
+          "cooperation": 15,
+          "cohesion": 5,
+          "durabilite": -10
+        },
+        "feedback": "Accord pragmatique limitant l'impact alimentaire mondial du conflit."
+      },
+      "right": {
+        "label": "Utiliser le blocus alimentaire comme levier de pression stratégique",
+        "effects": {
+          "souverainete": 10,
+          "cooperation": -20,
+          "cohesion": -5,
+          "durabilite": 10
+        },
+        "feedback": "Condamnation internationale et déstabilisation des pays du Sud."
+      }
+    },
+    {
+      "id": "t2_092",
+      "tier": "soupape",
+      "weight": 10,
+      "speaker": "Général de l'ONU",
+      "prompt": "Une force de maintien de la paix est accusée de passivité par la population locale.",
+      "pedagogy": {
+        "jalon_programme": "Axe 2 : La doctrine Capstone de l'ONU sur le maintien de la paix",
+        "notions": [
+          "Consentement des parties",
+          "Impartialité",
+          "Protection des civils"
+        ],
+        "a_retenir_copie": "Les OMP de l'ONU reposent sur trois principes : consentement des parties, impartialité et non-recours à la force sauf légitime défense et défense du mandat."
+      },
+      "left": {
+        "label": "Renforcer la communication locale et les patrouilles de proximité",
+        "effects": {
+          "souverainete": 0,
+          "cooperation": 10,
+          "cohesion": 10,
+          "durabilite": -15
+        },
+        "feedback": "Restauration de la confiance entre les Casques bleus et les populations civiles."
+      },
+      "right": {
+        "label": "Retirer brutalement les Casques bleus du pays",
+        "effects": {
+          "souverainete": 5,
+          "cooperation": -15,
+          "cohesion": -10,
+          "durabilite": 20
+        },
+        "feedback": "Vide sécuritaire laissant les civils sans protection."
+      }
+    },
+    {
+      "id": "t2_093",
+      "tier": "soupape",
+      "weight": 10,
+      "speaker": "Conseiller juridique",
+      "prompt": "Un État voisin vous propose de soumettre votre litige frontalier à la Cour internationale de justice (CIJ).",
+      "pedagogy": {
+        "jalon_programme": "Axe 2 : Le règlement judiciaire des différends — La Cour internationale de justice (La Haye)",
+        "notions": [
+          "CIJ",
+          "Arbitrage international",
+          "Droit international"
+        ],
+        "a_retenir_copie": "Organe judiciaire principal de l'ONU créé en 1945, la CIJ règle pacifiquement les litiges frontaliers et maritimes entre États qui acceptent sa juridiction."
+      },
+      "left": {
+        "label": "Accepter l'arbitrage de la CIJ et s'engager à respecter l'arrêt",
+        "effects": {
+          "souverainete": -10,
+          "cooperation": 20,
+          "cohesion": 5,
+          "durabilite": -10
+        },
+        "feedback": "Résolution pacifique et définitive d'un contentieux territorial."
+      },
+      "right": {
+        "label": "Refuser la compétence de la Cour et maintenir des troupes sur la zone",
+        "effects": {
+          "souverainete": 15,
+          "cooperation": -15,
+          "cohesion": 0,
+          "durabilite": 0
+        },
+        "feedback": "Maintien d'un foyer de tension permanent."
+      }
+    },
+    {
+      "id": "t2_094",
+      "tier": "soupape",
+      "weight": 10,
+      "speaker": "Ministre des Anciens Combattants",
+      "prompt": "À l'approche du centenaire d'une grande bataille, l'ancien ennemi propose une cérémonie commune.",
+      "pedagogy": {
+        "jalon_programme": "Axe 2 / Thème 3 : Diplomatie mémorielle et réconciliation (Verdun 1984 : Mitterrand et Kohl)",
+        "notions": [
+          "Gestes symboliques",
+          "Mémoire apaisée",
+          "Réconciliation"
+        ],
+        "a_retenir_copie": "La poignée de main de Douaumont (1984) entre François Mitterrand et Helmut Kohl illustre le rôle des symboles mémoriels dans la consolidation de la paix."
+      },
+      "left": {
+        "label": "Organiser une commémoration conjointe tournée vers l'avenir",
+        "effects": {
+          "souverainete": -5,
+          "cooperation": 15,
+          "cohesion": 10,
+          "durabilite": -15
+        },
+        "feedback": "Apaisement des mémoires conflictuelles et consolidation de l'amitié entre peuples."
+      },
+      "right": {
+        "label": "Organiser un défilé militaire purement nationaliste",
+        "effects": {
+          "souverainete": 10,
+          "cooperation": -10,
+          "cohesion": 5,
+          "durabilite": -5
+        },
+        "feedback": "Occasion manquée de dépasser les antagonismes historiques."
+      }
+    },
+    {
+      "id": "t2_095",
+      "tier": "soupape",
+      "weight": 10,
+      "speaker": "Directeur de la recherche défense",
+      "prompt": "L'intégration de l'intelligence artificielle dans les systèmes d'armes autonomes pose un dilemme éthique.",
+      "pedagogy": {
+        "jalon_programme": "Axe 1 : Les mutations technologiques de la guerre (SALA / drones autonomes)",
+        "notions": [
+          "Systèmes d'armes létaux autonomes (SALA)",
+          "Contrôle humain",
+          "Éthique de la guerre"
+        ],
+        "a_retenir_copie": "L'essor des drones et de l'IA pose la question du maintien d'un « contrôle humain significatif » sur la décision de donner la mort."
+      },
+      "left": {
+        "label": "Interdire les armes totalement autonomes et maintenir le contrôle humain",
+        "effects": {
+          "souverainete": -5,
+          "cooperation": 15,
+          "cohesion": 5,
+          "durabilite": -10
+        },
+        "feedback": "Encadrement éthique et juridique des nouvelles technologies militaires."
+      },
+      "right": {
+        "label": "Déployer des essaims de drones autonomes sans validation humaine",
+        "effects": {
+          "souverainete": 15,
+          "cooperation": -15,
+          "cohesion": -5,
+          "durabilite": 5
+        },
+        "feedback": "Accélération incontrôlable du rythme des conflits."
+      }
+    },
+    {
+      "id": "t2_096",
+      "tier": "soupape",
+      "weight": 10,
+      "speaker": "Envoyé spécial Moyen-Orient",
+      "prompt": "Une trêve temporaire est négociée pour permettre la vaccination des enfants et l'acheminement d'aide médicale.",
+      "pedagogy": {
+        "jalon_programme": "Axe 2 : Les trêves humanitaires (OMS, UNICEF)",
+        "notions": [
+          "Trêve humanitaire",
+          "Agences spécialisées de l'ONU",
+          "Sanctuarisation médicale"
+        ],
+        "a_retenir_copie": "Même au cœur des conflits les plus intenses, les agences de l'ONU (OMS, UNICEF) négocient des pauses humanitaires pour protéger la santé publique."
+      },
+      "left": {
+        "label": "Respecter scrupuleusement la trêve et faciliter l'accès des équipes médicales",
+        "effects": {
+          "souverainete": -5,
+          "cooperation": 15,
+          "cohesion": 10,
+          "durabilite": -15
+        },
+        "feedback": "Geste humanitaire qui crédibilise les engagements internationaux."
+      },
+      "right": {
+        "label": "Profiter de la pause pour redéployer discrètement vos troupes",
+        "effects": {
+          "souverainete": 10,
+          "cooperation": -20,
+          "cohesion": -5,
+          "durabilite": 10
+        },
+        "feedback": "Rupture de confiance qui condamne toute future trêve humanitaire."
+      }
+    },
+    {
+      "id": "t2_097",
+      "tier": "soupape",
+      "weight": 10,
+      "speaker": "Conseiller économique",
+      "prompt": "Après la signature de la paix, la reconstruction économique du pays vaincu nécessite des capitaux massifs.",
+      "pedagogy": {
+        "jalon_programme": "Axe 2 : La reconstruction économique comme facteur de paix (Plan Marshall, 1947)",
+        "notions": [
+          "Plan Marshall",
+          "Reconstruction",
+          "Stabilité économique"
+        ],
+        "a_retenir_copie": "Lancé en 1947, le plan Marshall illustre l'idée qu'une paix durable exige le relèvement économique des vaincus comme des vainqueurs pour éviter les extrémismes."
+      },
+      "left": {
+        "label": "Lancer un vaste plan d'aide à la reconstruction conditionné à la coopération",
+        "effects": {
+          "souverainete": -5,
+          "cooperation": 20,
+          "cohesion": 10,
+          "durabilite": -20
+        },
+        "feedback": "Ancrage durable de la paix par la prospérité partagée."
+      },
+      "right": {
+        "label": "Laisser le pays vaincu se relever seul tout en exigeant des dettes",
+        "effects": {
+          "souverainete": 10,
+          "cooperation": -15,
+          "cohesion": -5,
+          "durabilite": 10
+        },
+        "feedback": "Terrain fertile pour l'instabilité politique et le ressentiment."
+      }
+    },
+    {
+      "id": "t2_098",
+      "tier": "soupape",
+      "weight": 10,
+      "speaker": "Diplomate climat-paix",
+      "prompt": "Une région transfrontalière dévastée par la guerre propose de créer un « parc naturel de la paix ».",
+      "pedagogy": {
+        "jalon_programme": "Axe 2 / Thème 5 : Les parcs de la paix transfrontaliers",
+        "notions": [
+          "Diplomatie environnementale",
+          "Coopération transfrontalière",
+          "Patrimoine commun"
+        ],
+        "a_retenir_copie": "La gestion conjointe d'espaces naturels transfrontaliers (ex. : parc du Grand Limpopo en Afrique australe) sert de levier concret de réconciliation post-conflit."
+      },
+      "left": {
+        "label": "Créer une gestion binationale de la zone protégée",
+        "effects": {
+          "souverainete": -5,
+          "cooperation": 15,
+          "cohesion": 10,
+          "durabilite": -15
+        },
+        "feedback": "Transformation d'une frontière conflictuelle en espace de coopération."
+      },
+      "right": {
+        "label": "Maintenir une zone militaire fermée et minée le long de la frontière",
+        "effects": {
+          "souverainete": 10,
+          "cooperation": -10,
+          "cohesion": -5,
+          "durabilite": 5
+        },
+        "feedback": "Maintien d'une cicatrice géopolitique permanente."
+      }
+    },
+    {
+      "id": "t2_099",
+      "tier": "soupape",
+      "weight": 10,
+      "speaker": "Analyste du Moyen-Orient",
+      "prompt": "Un accord de partage de l'eau et de l'énergie est envisagé entre trois pays riverains au Moyen-Orient.",
+      "pedagogy": {
+        "jalon_programme": "Objet conclusif : Le Moyen-Orient — Coopérations régionales autour de l'énergie et de l'eau",
+        "notions": [
+          "Interdépendance énergétique",
+          "Dessalement",
+          "Coopération pragmatique"
+        ],
+        "a_retenir_copie": "Face au stress hydrique et à la transition énergétique, des projets d'échange « eau dessalée contre électricité solaire » émergent au Moyen-Orient (ex. : Jordanie-Israël-Émirats)."
+      },
+      "left": {
+        "label": "Soutenir le projet d'échange eau contre énergie renouvelable",
+        "effects": {
+          "souverainete": -5,
+          "cooperation": 15,
+          "cohesion": 5,
+          "durabilite": -10
+        },
+        "feedback": "Création de solidarités matérielles concrètes dans une région fragmentée."
+      },
+      "right": {
+        "label": "Privilégier des infrastructures purement nationales plus coûteuses",
+        "effects": {
+          "souverainete": 10,
+          "cooperation": -10,
+          "cohesion": 0,
+          "durabilite": 0
+        },
+        "feedback": "Préservation de l'autonomie au prix d'une perte d'efficacité régionale."
+      }
+    },
+    {
+      "id": "t2_100",
+      "tier": "soupape",
+      "weight": 10,
+      "speaker": "Secrétaire général de l'ONU",
+      "prompt": "Bilan de votre mandat : une crise mondiale éclate simultanément sur les plans sécuritaire, économique et climatique.",
+      "pedagogy": {
+        "jalon_programme": "Synthèse Thème 2 : Faire la guerre, faire la paix au XXIe siècle",
+        "notions": [
+          "Multilatéralisme",
+          "Paix durable",
+          "Sécurité collective"
+        ],
+        "a_retenir_copie": "Au XXIe siècle, construire la paix exige d'articuler sécurité collective, justice internationale, développement humain et préservation des biens communs."
+      },
+      "left": {
+        "label": "Convoquer un sommet mondial associant États, organisations régionales et société civile",
+        "effects": {
+          "souverainete": -5,
+          "cooperation": 15,
+          "cohesion": 10,
+          "durabilite": -15
+        },
+        "feedback": "Synthèse du multilatéralisme inclusif contemporain."
+      },
+      "right": {
+        "label": "Se replier sur la défense stricte de vos frontières nationales",
+        "effects": {
+          "souverainete": 15,
+          "cooperation": -15,
+          "cohesion": -5,
+          "durabilite": 5
+        },
+        "feedback": "Illusion d'une sécurité isolée face à des menaces globales."
+      }
+    }
+  ]
+}
