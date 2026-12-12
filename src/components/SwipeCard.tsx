@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { BookOpen, User, ArrowLeft, ArrowRight } from 'lucide-react';
+import { BookOpen, User, ArrowLeft, ArrowRight, Sparkles, ChevronRight } from 'lucide-react';
 import type { Card, GaugeId } from '../types/game';
 import { getTierBadge } from '../utils/gameLogic';
 import { soundManager } from '../utils/audio';
@@ -7,18 +7,36 @@ import { soundManager } from '../utils/audio';
 interface SwipeCardProps {
   card: Card;
   onSwipe: (direction: 'left' | 'right') => void;
-  onPreviewChange: (effects: Record<GaugeId, number> | null) => void;
+  onPreviewDirectionChange: (direction: 'left' | 'right' | null) => void;
   onOpenPedagogy: (card: Card) => void;
   isTopCard: boolean;
+  isExplaining?: boolean;
+  explainedChoice?: {
+    direction: 'left' | 'right';
+    label: string;
+    feedback: string;
+    effects: Record<GaugeId, number>;
+  } | null;
+  onContinueNext?: () => void;
   style?: React.CSSProperties;
 }
+
+const GAUGE_SHORT_NAMES: Record<GaugeId, string> = {
+  souverainete: 'Souveraineté',
+  cooperation: 'Coopération',
+  cohesion: 'Cohésion',
+  durabilite: 'Ressources'
+};
 
 export const SwipeCard: React.FC<SwipeCardProps> = ({
   card,
   onSwipe,
-  onPreviewChange,
+  onPreviewDirectionChange,
   onOpenPedagogy,
   isTopCard,
+  isExplaining = false,
+  explainedChoice = null,
+  onContinueNext,
   style
 }) => {
   const cardRef = useRef<HTMLDivElement>(null);
@@ -36,28 +54,34 @@ export const SwipeCard: React.FC<SwipeCardProps> = ({
     currentY: 0
   });
 
-  const [isAnimatingOut, setIsAnimatingOut] = useState<'left' | 'right' | null>(null);
-
   const deltaX = dragState.isDragging ? dragState.currentX - dragState.startX : 0;
-  const deltaY = dragState.isDragging ? (dragState.currentY - dragState.startY) * 0.3 : 0;
-  const rotation = deltaX * 0.08;
-  const SWIPE_THRESHOLD = 90;
+  const deltaY = dragState.isDragging ? (dragState.currentY - dragState.startY) * 0.25 : 0;
+  const rotation = deltaX * 0.07;
+  const SWIPE_THRESHOLD = 80;
 
-  // Mise à jour de la prévisualisation des jauges selon la direction de glissement
+  // Signaler la direction active pour l'overlay central fixe
   useEffect(() => {
-    if (!isTopCard) return;
-
-    if (deltaX < -30) {
-      onPreviewChange(card.left.effects);
-    } else if (deltaX > 30) {
-      onPreviewChange(card.right.effects);
-    } else {
-      onPreviewChange(null);
+    if (!isTopCard || isExplaining) {
+      onPreviewDirectionChange(null);
+      return;
     }
-  }, [deltaX, isTopCard, card, onPreviewChange]);
+
+    if (deltaX < -25) {
+      onPreviewDirectionChange('left');
+    } else if (deltaX > 25) {
+      onPreviewDirectionChange('right');
+    } else {
+      onPreviewDirectionChange(null);
+    }
+  }, [deltaX, isTopCard, isExplaining, onPreviewDirectionChange]);
 
   const handlePointerDown = (e: React.PointerEvent) => {
-    if (!isTopCard || isAnimatingOut) return;
+    if (!isTopCard) return;
+    if (isExplaining) {
+      // En mode explication, le clic passe immédiatement à la suite
+      onContinueNext?.();
+      return;
+    }
     (e.target as HTMLElement).setPointerCapture(e.pointerId);
     soundManager.playCardMove();
     setDragState({
@@ -70,7 +94,7 @@ export const SwipeCard: React.FC<SwipeCardProps> = ({
   };
 
   const handlePointerMove = (e: React.PointerEvent) => {
-    if (!dragState.isDragging || !isTopCard) return;
+    if (!dragState.isDragging || !isTopCard || isExplaining) return;
     setDragState((prev) => ({
       ...prev,
       currentX: e.clientX,
@@ -80,30 +104,30 @@ export const SwipeCard: React.FC<SwipeCardProps> = ({
 
   const executeSwipe = useCallback(
     (direction: 'left' | 'right') => {
-      setIsAnimatingOut(direction);
       soundManager.playCardSwipe(direction);
-      onPreviewChange(null);
-      setTimeout(() => {
-        onSwipe(direction);
-        setIsAnimatingOut(null);
-        setDragState({
-          isDragging: false,
-          startX: 0,
-          startY: 0,
-          currentX: 0,
-          currentY: 0
-        });
-      }, 240);
+      onPreviewDirectionChange(null);
+      setDragState({
+        isDragging: false,
+        startX: 0,
+        startY: 0,
+        currentX: 0,
+        currentY: 0
+      });
+      onSwipe(direction);
     },
-    [onSwipe, onPreviewChange]
+    [onSwipe, onPreviewDirectionChange]
   );
 
   const handlePointerUp = (e: React.PointerEvent) => {
+    if (isExplaining) {
+      onContinueNext?.();
+      return;
+    }
     if (!dragState.isDragging || !isTopCard) return;
     try {
       (e.target as HTMLElement).releasePointerCapture(e.pointerId);
     } catch {
-      // Ignorer si la capture est déjà libérée
+      // Ignorer si libéré
     }
 
     if (deltaX < -SWIPE_THRESHOLD) {
@@ -111,35 +135,23 @@ export const SwipeCard: React.FC<SwipeCardProps> = ({
     } else if (deltaX > SWIPE_THRESHOLD) {
       executeSwipe('right');
     } else {
-      // Retour fluide au centre
+      // Retour au centre
       setDragState((prev) => ({
         ...prev,
         isDragging: false,
         currentX: prev.startX,
         currentY: prev.startY
       }));
-      onPreviewChange(null);
+      onPreviewDirectionChange(null);
     }
   };
 
   const tierBadge = getTierBadge(card.tier);
 
-  // Choix gauche / droite actif
-  const showLeftOverlay = isAnimatingOut === 'left' || (!isAnimatingOut && deltaX < -25);
-  const showRightOverlay = isAnimatingOut === 'right' || (!isAnimatingOut && deltaX > 25);
-  const leftOpacity = isAnimatingOut === 'left' ? 1 : Math.min(1, Math.abs(deltaX) / SWIPE_THRESHOLD);
-  const rightOpacity = isAnimatingOut === 'right' ? 1 : Math.min(1, Math.abs(deltaX) / SWIPE_THRESHOLD);
-
   let transform = `translate3d(0, 0, 0)`;
-  let transition = 'transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+  let transition = 'transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.2)';
 
-  if (isAnimatingOut === 'left') {
-    transform = `translate3d(-140%, 20px, 0) rotate(-28deg)`;
-    transition = 'transform 0.25s ease-out, opacity 0.25s ease-out';
-  } else if (isAnimatingOut === 'right') {
-    transform = `translate3d(140%, 20px, 0) rotate(28deg)`;
-    transition = 'transform 0.25s ease-out, opacity 0.25s ease-out';
-  } else if (dragState.isDragging) {
+  if (dragState.isDragging && !isExplaining) {
     transform = `translate3d(${deltaX}px, ${deltaY}px, 0) rotate(${rotation}deg)`;
     transition = 'none';
   }
@@ -147,7 +159,7 @@ export const SwipeCard: React.FC<SwipeCardProps> = ({
   return (
     <div
       ref={cardRef}
-      className={`swipe-card-wrapper ${isTopCard ? 'is-top' : 'is-under'} ${card.tier === 'soupape' ? 'is-soupape' : ''}`}
+      className={`swipe-card-wrapper ${isTopCard ? 'is-top' : 'is-under'} ${card.tier === 'soupape' ? 'is-soupape' : ''} ${isExplaining ? 'card-explaining' : ''}`}
       style={{
         ...style,
         transform: isTopCard ? transform : style?.transform,
@@ -159,95 +171,119 @@ export const SwipeCard: React.FC<SwipeCardProps> = ({
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerUp}
     >
-      <div className="swipe-card-inner">
-        {/* En-tête de la carte */}
-        <div className="card-header">
-          <span className={`tier-tag ${tierBadge.className}`}>
-            <span className="tier-tag-icon">{tierBadge.icon}</span>
-            <span>{tierBadge.label}</span>
-          </span>
-
-          <button
-            type="button"
-            className="memo-button"
-            onClick={(e) => {
-              e.stopPropagation();
-              onOpenPedagogy(card);
-            }}
-            title="Consulter la fiche notion & jalon Bac"
-          >
-            <BookOpen size={14} />
-            <span>Fiche Bac</span>
-          </button>
-        </div>
-
-        {/* Avatar & Identité de l'orateur */}
-        <div className="speaker-section">
-          <div className="speaker-avatar">
-            <User size={28} className="speaker-avatar-icon" />
-          </div>
-          <div className="speaker-meta">
-            <h3 className="speaker-name">{card.speaker}</h3>
-            <span className="speaker-jalon">{card.pedagogy.jalon_programme}</span>
-          </div>
-        </div>
-
-        {/* Le dilemme / prompt */}
-        <div className="prompt-container">
-          <p className="prompt-text">« {card.prompt} »</p>
-        </div>
-
-        {/* Badges de notions du programme en bas de carte */}
-        <div className="card-notions-list">
-          {card.pedagogy.notions.slice(0, 3).map((notion, idx) => (
-            <span key={idx} className="notion-chip">
-              {notion}
+      {/* FACE EXPLICATION (Fond distinct, affiché après avoir répondu) */}
+      {isExplaining && explainedChoice ? (
+        <div className="swipe-card-inner explanation-card-inner" onClick={onContinueNext}>
+          <div className="card-header">
+            <span className="explanation-badge">
+              <Sparkles size={14} />
+              <span>Conséquence Géopolitique</span>
             </span>
-          ))}
+
+            <button
+              type="button"
+              className="memo-button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onOpenPedagogy(card);
+              }}
+              title="Consulter la fiche jalon & notions"
+            >
+              <BookOpen size={14} />
+              <span>Fiche Bac</span>
+            </button>
+          </div>
+
+          <div className="explanation-decision-box">
+            <span className="decision-lead">
+              {explainedChoice.direction === 'left' ? '← Option Gauche' : 'Option Droite →'} :
+            </span>
+            <p className="decision-title">« {explainedChoice.label} »</p>
+          </div>
+
+          <div className="explanation-body-box">
+            <p className="explanation-text">{explainedChoice.feedback}</p>
+          </div>
+
+          <div className="explanation-effects-summary">
+            {(Object.keys(explainedChoice.effects) as GaugeId[])
+              .filter((id) => explainedChoice.effects[id] !== 0)
+              .map((id) => {
+                const val = explainedChoice.effects[id];
+                const isPos = val > 0;
+                return (
+                  <span
+                    key={id}
+                    className={`effect-chip ${isPos ? 'chip-positive' : 'chip-negative'}`}
+                  >
+                    {isPos ? `+${val}` : `${val}`} {GAUGE_SHORT_NAMES[id]}
+                  </span>
+                );
+              })}
+          </div>
+
+          <div className="continue-prompt-bar">
+            <span>Cliquez n'importe où pour continuer</span>
+            <ChevronRight size={18} className="continue-arrow" />
+          </div>
         </div>
+      ) : (
+        /* FACE QUESTION / DILEMME NORMALE */
+        <div className="swipe-card-inner">
+          <div className="card-header">
+            <span className={`tier-tag ${tierBadge.className}`}>
+              <span className="tier-tag-icon">{tierBadge.icon}</span>
+              <span>{tierBadge.label}</span>
+            </span>
 
-        {/* Overlays de décision lors du glissement */}
-        {isTopCard && (
-          <>
-            <div
-              className="decision-badge badge-left"
-              style={{
-                opacity: showLeftOverlay ? leftOpacity : 0,
-                transform: `scale(${showLeftOverlay ? 0.95 + leftOpacity * 0.05 : 0.85})`
+            <button
+              type="button"
+              className="memo-button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onOpenPedagogy(card);
               }}
+              title="Consulter la fiche notion & jalon Bac"
             >
-              <div className="badge-content">
-                <ArrowLeft size={16} />
-                <span className="badge-text">{card.left.label}</span>
-              </div>
-            </div>
+              <BookOpen size={14} />
+              <span>Fiche Bac</span>
+            </button>
+          </div>
 
-            <div
-              className="decision-badge badge-right"
-              style={{
-                opacity: showRightOverlay ? rightOpacity : 0,
-                transform: `scale(${showRightOverlay ? 0.95 + rightOpacity * 0.05 : 0.85})`
-              }}
-            >
-              <div className="badge-content">
-                <span className="badge-text">{card.right.label}</span>
-                <ArrowRight size={16} />
-              </div>
+          <div className="speaker-section">
+            <div className="speaker-avatar">
+              <User size={28} className="speaker-avatar-icon" />
             </div>
-          </>
-        )}
-      </div>
+            <div className="speaker-meta">
+              <h3 className="speaker-name">{card.speaker}</h3>
+              <span className="speaker-jalon">{card.pedagogy.jalon_programme}</span>
+            </div>
+          </div>
 
-      {/* Boutons d'action rapides au clic sous la carte pour accessibilité */}
-      {isTopCard && (
+          <div className="prompt-container">
+            <p className="prompt-text">« {card.prompt} »</p>
+          </div>
+
+          <div className="card-notions-list">
+            {card.pedagogy.notions.slice(0, 3).map((notion, idx) => (
+              <span key={idx} className="notion-chip">
+                {notion}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* BOUTONS D'ACTION RAPIDE (Sous la carte en mode question) */}
+      {isTopCard && !isExplaining && (
         <div className="quick-actions-bar" onPointerDown={(e) => e.stopPropagation()}>
           <button
             type="button"
             className="quick-action-btn btn-left"
             onClick={() => executeSwipe('left')}
-            onMouseEnter={() => onPreviewChange(card.left.effects)}
-            onMouseLeave={() => onPreviewChange(null)}
-            title="Glisser à gauche (Option A)"
+            onMouseEnter={() => onPreviewDirectionChange('left')}
+            onMouseLeave={() => onPreviewDirectionChange(null)}
+            title="Choisir l'Option A (Gauche)"
           >
             <ArrowLeft size={16} />
             <span className="action-label">{card.left.label}</span>
@@ -257,9 +293,9 @@ export const SwipeCard: React.FC<SwipeCardProps> = ({
             type="button"
             className="quick-action-btn btn-right"
             onClick={() => executeSwipe('right')}
-            onMouseEnter={() => onPreviewChange(card.right.effects)}
-            onMouseLeave={() => onPreviewChange(null)}
-            title="Glisser à droite (Option B)"
+            onMouseEnter={() => onPreviewDirectionChange('right')}
+            onMouseLeave={() => onPreviewDirectionChange(null)}
+            title="Choisir l'Option B (Droite)"
           >
             <span className="action-label">{card.right.label}</span>
             <ArrowRight size={16} />

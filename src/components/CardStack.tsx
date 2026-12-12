@@ -6,16 +6,27 @@ interface CardStackProps {
   cards: Card[];
   currentIndex: number;
   onSwipe: (direction: 'left' | 'right') => void;
-  onPreviewChange: (effects: Record<GaugeId, number> | null) => void;
+  onPreviewDirectionChange: (direction: 'left' | 'right' | null) => void;
   onOpenPedagogy: (card: Card) => void;
+  isExplaining: boolean;
+  explainedChoice: {
+    direction: 'left' | 'right';
+    label: string;
+    feedback: string;
+    effects: Record<GaugeId, number>;
+  } | null;
+  onContinueNext: () => void;
 }
 
 export const CardStack: React.FC<CardStackProps> = ({
   cards,
   currentIndex,
   onSwipe,
-  onPreviewChange,
-  onOpenPedagogy
+  onPreviewDirectionChange,
+  onOpenPedagogy,
+  isExplaining,
+  explainedChoice,
+  onContinueNext
 }) => {
   const currentCard = cards[currentIndex];
   const nextCard = cards[currentIndex + 1];
@@ -85,8 +96,11 @@ export const CardStack: React.FC<CardStackProps> = ({
         key={currentCard.id}
         card={currentCard}
         isTopCard={true}
+        isExplaining={isExplaining}
+        explainedChoice={explainedChoice}
         onSwipe={onSwipe}
-        onPreviewChange={onPreviewChange}
+        onContinueNext={onContinueNext}
+        onPreviewDirectionChange={onPreviewDirectionChange}
         onOpenPedagogy={onOpenPedagogy}
         style={{ zIndex: 10 }}
       />

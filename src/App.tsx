@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { Smartphone } from 'lucide-react';
 import type { Card, GameMode, GameOverInfo, GaugeId, HistoryEntry } from './types/game';
 import {
   buildDeckForMode,
@@ -11,12 +12,13 @@ import { soundManager } from './utils/audio';
 
 import { GaugesHeader } from './components/GaugesHeader';
 import { CardStack } from './components/CardStack';
-import { FeedbackBanner } from './components/FeedbackBanner';
+import { CenterChoiceOverlay } from './components/CenterChoiceOverlay';
 import { PedagogyModal } from './components/PedagogyModal';
 import { GameOverModal } from './components/GameOverModal';
 import { VictoryModal } from './components/VictoryModal';
 import { HistoryDrawer } from './components/HistoryDrawer';
 import { ModeSelector } from './components/ModeSelector';
+import { PwaInstallModal } from './components/PwaInstallModal';
 
 import './App.css';
 
@@ -35,22 +37,31 @@ const MODE_LABELS: Record<GameMode, string> = {
   full_deck: 'Grand Chelem (100 cartes)'
 };
 
+interface BeforeInstallPromptEvent extends Event {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
+}
+
 export const App: React.FC = () => {
   const [mode, setMode] = useState<GameMode>('bac_challenge');
   const [deck, setDeck] = useState<Card[]>(() => buildDeckForMode('bac_challenge').deck);
   const [targetTurns, setTargetTurns] = useState<number>(() => buildDeckForMode('bac_challenge').targetTurns);
   const [currentCardIndex, setCurrentCardIndex] = useState<number>(0);
   const [gauges, setGauges] = useState<Record<GaugeId, number>>(INITIAL_GAUGES);
-  const [previewEffects, setPreviewEffects] = useState<Record<GaugeId, number> | null>(null);
+  
+  // Direction active lors du glissement (pour l'overlay central fixe et les jauges)
+  const [activeDragDirection, setActiveDragDirection] = useState<'left' | 'right' | null>(null);
 
-  const [history, setHistory] = useState<HistoryEntry[]>([]);
-  const [lastFeedback, setLastFeedback] = useState<{
-    speaker: string;
-    choiceLabel: string;
+  // Phase d'explication pédagogique après avoir répondu
+  const [isExplaining, setIsExplaining] = useState<boolean>(false);
+  const [explainedChoice, setExplainedChoice] = useState<{
+    direction: 'left' | 'right';
+    label: string;
     feedback: string;
     effects: Record<GaugeId, number>;
   } | null>(null);
 
+  const [history, setHistory] = useState<HistoryEntry[]>([]);
   const [isGameOver, setIsGameOver] = useState<boolean>(false);
   const [gameOverInfo, setGameOverInfo] = useState<GameOverInfo | null>(null);
   const [isVictory, setIsVictory] = useState<boolean>(false);
@@ -58,7 +69,29 @@ export const App: React.FC = () => {
   const [selectedPedagogyCard, setSelectedPedagogyCard] = useState<Card | null>(null);
   const [isHistoryOpen, setIsHistoryOpen] = useState<boolean>(false);
   const [isModeSelectorOpen, setIsModeSelectorOpen] = useState<boolean>(false);
+  const [isPwaModalOpen, setIsPwaModalOpen] = useState<boolean>(false);
+  const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [isMuted, setIsMuted] = useState<boolean>(() => soundManager.getIsMuted());
+
+  // Capture de l'événement natif d'installation PWA
+  useEffect(() => {
+    const handleBeforeInstall = (e: Event) => {
+      e.preventDefault();
+      setDeferredPrompt(e as BeforeInstallPromptEvent);
+    };
+    window.addEventListener('beforeinstallprompt', handleBeforeInstall);
+    return () => window.removeEventListener('beforeinstallprompt', handleBeforeInstall);
+  }, []);
+
+  const triggerNativePrompt = async () => {
+    if (deferredPrompt) {
+      await deferredPrompt.prompt();
+      const choice = await deferredPrompt.userChoice;
+      if (choice.outcome === 'accepted') {
+        setDeferredPrompt(null);
+      }
+    }
+  };
 
   // Réinitialisation d'une nouvelle partie
   const startNewGame = useCallback((targetMode: GameMode = mode) => {
@@ -68,26 +101,27 @@ export const App: React.FC = () => {
     setTargetTurns(turns);
     setCurrentCardIndex(0);
     setGauges({ ...INITIAL_GAUGES });
-    setPreviewEffects(null);
+    setActiveDragDirection(null);
+    setIsExplaining(false);
+    setExplainedChoice(null);
     setHistory([]);
-    setLastFeedback(null);
     setIsGameOver(false);
     setGameOverInfo(null);
     setIsVictory(false);
     setSelectedPedagogyCard(null);
   }, [mode]);
 
-  // Traitement d'un choix (gauche ou droite)
+  // Étape 1 : Enregistrement du choix et passage en phase d'explication
   const handleSwipe = useCallback(
     (direction: 'left' | 'right') => {
       const currentCard = deck[currentCardIndex];
-      if (!currentCard || isGameOver || isVictory) return;
+      if (!currentCard || isGameOver || isVictory || isExplaining) return;
 
       const choice = direction === 'left' ? currentCard.left : currentCard.right;
       const nextGauges = calculateNewGauges(gauges, choice.effects);
       const nextTurnCount = history.length + 1;
 
-      // Enregistrer l'historique
+      // Enregistrer dans l'historique
       const newEntry: HistoryEntry = {
         card: currentCard,
         choice: direction,
@@ -100,61 +134,89 @@ export const App: React.FC = () => {
       };
       setHistory((prev) => [newEntry, ...prev]);
 
-      setLastFeedback({
-        speaker: currentCard.speaker,
-        choiceLabel: choice.label,
+      // Mettre à jour les jauges
+      setGauges(nextGauges);
+
+      // Ouvrir la phase d'explication détaillée sur la carte
+      setExplainedChoice({
+        direction,
+        label: choice.label,
         feedback: choice.feedback,
         effects: choice.effects
       });
+      setIsExplaining(true);
+      setActiveDragDirection(null);
 
-      setGauges(nextGauges);
-
-      // Vérifier condition de défaite
-      const overInfo = checkGameOver(nextGauges);
-      if (overInfo) {
-        setIsGameOver(true);
-        setGameOverInfo(overInfo);
-        soundManager.playGameOver();
-        return;
-      }
-
-      // Vérifier son d'alerte si une jauge est en danger
+      // Son d'alerte si une jauge entre en zone critique
       const criticalGauges = getCriticalGauges(nextGauges);
       if (criticalGauges.length > 0) {
         soundManager.playGaugeWarning();
       }
+    },
+    [deck, currentCardIndex, gauges, history, isGameOver, isVictory, isExplaining]
+  );
 
-      // Vérifier victoire
-      if (nextTurnCount >= targetTurns) {
-        setIsVictory(true);
-        return;
-      }
+  // Étape 2 : Clic pour passer à la question suivante après avoir lu l'explication
+  const handleContinueNext = useCallback(() => {
+    if (!isExplaining) return;
 
-      // Si une jauge est critique et que nous sommes en mode bac_challenge,
-      // insérer intelligemment une carte de soupape de secours
-      let updatedDeck = [...deck];
-      if (criticalGauges.length > 0 && mode === 'bac_challenge') {
-        const nextCard = deck[currentCardIndex + 1];
-        if (nextCard && nextCard.tier !== 'soupape') {
-          const usedIds = new Set(history.map((h) => h.card.id).concat(currentCard.id));
-          const reliefCard = findEmergencySoupapeCard(criticalGauges[0], usedIds);
-          if (reliefCard) {
-            updatedDeck.splice(currentCardIndex + 1, 0, reliefCard);
-            setDeck(updatedDeck);
-          }
+    // Vérifier si défaite après ce choix
+    const overInfo = checkGameOver(gauges);
+    if (overInfo) {
+      setIsExplaining(false);
+      setExplainedChoice(null);
+      setIsGameOver(true);
+      setGameOverInfo(overInfo);
+      soundManager.playGameOver();
+      return;
+    }
+
+    // Vérifier si victoire
+    if (history.length >= targetTurns) {
+      setIsExplaining(false);
+      setExplainedChoice(null);
+      setIsVictory(true);
+      return;
+    }
+
+    // Gestion des cartes soupapes d'urgence
+    const criticalGauges = getCriticalGauges(gauges);
+    const updatedDeck = [...deck];
+    if (criticalGauges.length > 0 && mode === 'bac_challenge') {
+      const nextCard = deck[currentCardIndex + 1];
+      if (nextCard && nextCard.tier !== 'soupape') {
+        const usedIds = new Set(history.map((h) => h.card.id));
+        const reliefCard = findEmergencySoupapeCard(criticalGauges[0], usedIds);
+        if (reliefCard) {
+          updatedDeck.splice(currentCardIndex + 1, 0, reliefCard);
+          setDeck(updatedDeck);
         }
       }
+    }
 
-      // Passer à la carte suivante
-      setCurrentCardIndex((prev) => prev + 1);
-    },
-    [deck, currentCardIndex, gauges, history, isGameOver, isVictory, targetTurns, mode]
-  );
+    // Passer à la carte suivante
+    setIsExplaining(false);
+    setExplainedChoice(null);
+    setCurrentCardIndex((prev) => prev + 1);
+  }, [isExplaining, gauges, history, targetTurns, mode, deck, currentCardIndex]);
+
+  // Mise à jour de la direction active lors du drag
+  const handlePreviewDirectionChange = useCallback((direction: 'left' | 'right' | null) => {
+    setActiveDragDirection(direction);
+  }, []);
+
+  // Effets prévisualisés sur les jauges
+  const currentCard = deck[currentCardIndex];
+  const previewEffects =
+    activeDragDirection && currentCard
+      ? activeDragDirection === 'left'
+        ? currentCard.left.effects
+        : currentCard.right.effects
+      : null;
 
   // Gestion des raccourcis clavier
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      // Ne pas intercepter si un input ou textarea est actif
       if (['INPUT', 'TEXTAREA'].includes((e.target as HTMLElement)?.tagName)) {
         return;
       }
@@ -163,11 +225,21 @@ export const App: React.FC = () => {
         setSelectedPedagogyCard(null);
         setIsHistoryOpen(false);
         setIsModeSelectorOpen(false);
+        setIsPwaModalOpen(false);
         return;
       }
 
-      // Si une modale est ouverte, ne pas swiper les cartes
-      if (selectedPedagogyCard || isHistoryOpen || isModeSelectorOpen || isGameOver || isVictory) {
+      // Si une modale est ouverte, ne rien faire
+      if (selectedPedagogyCard || isHistoryOpen || isModeSelectorOpen || isPwaModalOpen || isGameOver || isVictory) {
+        return;
+      }
+
+      // Si on est en mode explication, n'importe quelle touche passe à la suite
+      if (isExplaining) {
+        if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          handleContinueNext();
+        }
         return;
       }
 
@@ -179,7 +251,6 @@ export const App: React.FC = () => {
         handleSwipe('right');
       } else if (e.key === ' ' || e.key === 'h' || e.key === 'b') {
         e.preventDefault();
-        const currentCard = deck[currentCardIndex];
         if (currentCard) {
           setSelectedPedagogyCard(currentCard);
         }
@@ -188,7 +259,7 @@ export const App: React.FC = () => {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [handleSwipe, deck, currentCardIndex, selectedPedagogyCard, isHistoryOpen, isModeSelectorOpen, isGameOver, isVictory]);
+  }, [handleSwipe, handleContinueNext, currentCard, selectedPedagogyCard, isHistoryOpen, isModeSelectorOpen, isPwaModalOpen, isGameOver, isVictory, isExplaining]);
 
   const toggleSound = () => {
     const nextMuted = soundManager.toggleMute();
@@ -197,7 +268,6 @@ export const App: React.FC = () => {
 
   return (
     <div className="game-app-container">
-      {/* Conteneur principal mobile-friendly */}
       <main className="game-card-screen">
         {/* En-tête des 4 jauges */}
         <GaugesHeader
@@ -211,41 +281,55 @@ export const App: React.FC = () => {
           activeModeLabel={MODE_LABELS[mode]}
         />
 
-        {/* Bannière de retour historique sur la décision précédente */}
-        <FeedbackBanner
-          feedback={lastFeedback}
-          onDismiss={() => setLastFeedback(null)}
-        />
-
         {/* Pile de cartes swipeables */}
         <div className="game-arena">
           <CardStack
             cards={deck}
             currentIndex={currentCardIndex}
+            isExplaining={isExplaining}
+            explainedChoice={explainedChoice}
             onSwipe={handleSwipe}
-            onPreviewChange={setPreviewEffects}
+            onContinueNext={handleContinueNext}
+            onPreviewDirectionChange={handlePreviewDirectionChange}
             onOpenPedagogy={(card) => setSelectedPedagogyCard(card)}
+          />
+
+          {/* Overlay de choix au centre, STATIONNAIRE, visible pendant le swipe */}
+          <CenterChoiceOverlay
+            card={currentCard}
+            direction={activeDragDirection}
           />
         </div>
 
-        {/* Barre de pied de page avec raccourcis et sélecteur de mode */}
+        {/* Barre de pied de page avec raccourcis, mode et installation PWA */}
         <footer className="game-footer">
           <button
             type="button"
             className="footer-link-btn"
             onClick={() => setIsModeSelectorOpen(true)}
           >
-            Changer de mode ({MODE_LABELS[mode]})
+            Mode : {MODE_LABELS[mode]}
           </button>
+
+          <button
+            type="button"
+            className="pwa-install-trigger-btn"
+            onClick={() => setIsPwaModalOpen(true)}
+            title="Installer l'application sur smartphone"
+          >
+            <Smartphone size={13} />
+            <span>Installer l'app</span>
+          </button>
+
           <div className="keyboard-hints">
             <span className="kbd-hint">
-              <kbd>←</kbd> Gauche
+              <kbd>←</kbd> A
             </span>
             <span className="kbd-hint">
-              <kbd>→</kbd> Droite
+              <kbd>→</kbd> B
             </span>
             <span className="kbd-hint">
-              <kbd>Espace</kbd> Fiche Bac
+              <kbd>Espace</kbd> Fiche
             </span>
           </div>
         </footer>
@@ -271,6 +355,14 @@ export const App: React.FC = () => {
         onClose={() => setIsModeSelectorOpen(false)}
         currentMode={mode}
         onSelectMode={(newMode) => startNewGame(newMode)}
+      />
+
+      {/* Modale d'aide à l'installation PWA */}
+      <PwaInstallModal
+        isOpen={isPwaModalOpen}
+        onClose={() => setIsPwaModalOpen(false)}
+        canPromptNative={!!deferredPrompt}
+        onTriggerNativePrompt={triggerNativePrompt}
       />
 
       {/* Modale de défaite (Rupture d'équilibre géopolitique) */}
