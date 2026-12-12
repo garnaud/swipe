@@ -102,10 +102,9 @@ export const GaugesHeader: React.FC<GaugesHeaderProps> = ({
                 <Icon size={22} className="gauge-icon" />
                 {effect !== 0 && (
                   <span
-                    className={`gauge-effect-dot ${effect > 0 ? 'effect-positive' : 'effect-negative'}`}
-                  >
-                    {effect > 0 ? '▲' : '▼'}
-                  </span>
+                    className="gauge-impact-dot"
+                    title="Cette jauge sera impactée par votre décision"
+                  />
                 )}
               </div>
 

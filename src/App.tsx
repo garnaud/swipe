@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { Smartphone } from 'lucide-react';
+import { Smartphone, Compass } from 'lucide-react';
 import type { Card, GameMode, GameOverInfo, GaugeId, HistoryEntry } from './types/game';
 import {
   buildDeckForMode,
@@ -301,24 +301,26 @@ export const App: React.FC = () => {
           />
         </div>
 
-        {/* Barre de pied de page avec raccourcis, mode et installation PWA */}
+        {/* Barre de pied de page avec mode, installation PWA et raccourcis */}
         <footer className="game-footer">
           <button
             type="button"
-            className="footer-link-btn"
+            className="footer-btn footer-btn-mode"
             onClick={() => setIsModeSelectorOpen(true)}
+            title="Changer de mode d'entraînement"
           >
-            Mode : {MODE_LABELS[mode]}
+            <Compass size={16} />
+            <span className="footer-btn-text">{MODE_LABELS[mode]}</span>
           </button>
 
           <button
             type="button"
-            className="pwa-install-trigger-btn"
+            className="footer-btn footer-btn-pwa"
             onClick={() => setIsPwaModalOpen(true)}
             title="Installer l'application sur smartphone"
           >
-            <Smartphone size={13} />
-            <span>Installer l'app</span>
+            <Smartphone size={16} />
+            <span className="footer-btn-text">Installer l'app</span>
           </button>
 
           <div className="keyboard-hints">
