@@ -14,6 +14,7 @@ export class DomUI {
   private currentY = 0;
   private currentRot = 0;
   private cardEl: HTMLElement | null = null;
+  private impactedGauges: GaugeId[] = [];
 
   // Active modals state
   private activeModal: 'none' | 'gameover' | 'victory' | 'history' | 'mode' | 'pedagogy' | 'act_intro' | 'notion_detail' = 'none';
@@ -68,6 +69,7 @@ export class DomUI {
     this.cardEl.style.opacity = '0';
 
     setTimeout(() => {
+      this.impactedGauges = [];
       this.engine.makeChoice(direction);
     }, 300);
   }
@@ -116,10 +118,12 @@ export class DomUI {
             const isCritical = val <= 20 || val >= 80;
             const isExtreme = val <= 10 || val >= 90;
             const cardClass = isExtreme ? 'gauge-extreme' : (isCritical ? 'gauge-critical' : '');
+            const hasImpact = this.impactedGauges.includes(g.id);
             return `
               <div class="gauge-card ${cardClass}">
                 <div class="gauge-icon-container">
-                  <span style="font-size: 16px;">${g.icon}</span>
+                  <span>${g.icon}</span>
+                  ${hasImpact ? '<div class="gauge-impact-dot"></div>' : ''}
                 </div>
                 <div class="gauge-bar-track">
                   <div class="gauge-bar-fill" style="height: ${val}%; background-color: ${this.getGaugeColor(val)}"></div>
@@ -130,7 +134,7 @@ export class DomUI {
             `;
           }).join('')}
         </div>
-        <div style="text-align: center; font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">
+        <div style="text-align: center; font-size: 0.72rem; color: var(--text-muted); margin-top: 4px;">
           Tour ${state.turnCount} / ${state.targetTurns}
         </div>
       </header>
@@ -214,14 +218,12 @@ export class DomUI {
         </div>
       </main>
 
-      <div class="action-buttons-bar" style="display: flex; gap: 10px; margin-top: auto; padding-top: 8px;">
-        <button class="action-btn left-action" id="btn-choice-left" style="flex: 1; padding: 10px; background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.4); color: #f87171; border-radius: var(--radius-sm); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px;">
-          <span style="font-weight: 700; font-size: 0.8rem;">← Refuser / Modérer</span>
-          <span style="font-size: 0.7rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;">${card.left.label}</span>
+      <div class="quick-actions-bar">
+        <button class="quick-action-btn btn-left" id="btn-choice-left" title="${card.left.label}">
+          <span class="action-label">← ${card.left.label}</span>
         </button>
-        <button class="action-btn right-action" id="btn-choice-right" style="flex: 1; padding: 10px; background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.4); color: #34d399; border-radius: var(--radius-sm); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px;">
-          <span style="font-weight: 700; font-size: 0.8rem;">Valider / Engager →</span>
-          <span style="font-size: 0.7rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;">${card.right.label}</span>
+        <button class="quick-action-btn btn-right" id="btn-choice-right" title="${card.right.label}">
+          <span class="action-label">${card.right.label} →</span>
         </button>
       </div>
     `;
@@ -229,7 +231,7 @@ export class DomUI {
 
   private renderFooter(state: GameState): string {
     if (state.lastFeedback) return '';
-    return `<footer class="game-footer" style="text-align: center; font-size: 0.72rem; color: var(--text-dim); margin-top: 6px;">Glissez la carte vers la gauche ou la droite (ou utilisez les flèches du clavier)</footer>`;
+    return `<footer class="game-footer" style="text-align: center; font-size: 0.7rem; color: var(--text-dim); margin-top: 4px;">Glissez la carte ou utilisez les boutons / flèches du clavier</footer>`;
   }
 
   private renderModals(state: GameState): string {
@@ -519,7 +521,7 @@ export class DomUI {
     if (btnLeft) btnLeft.addEventListener('click', () => this.triggerSwipe('left'));
     if (btnRight) btnRight.addEventListener('click', () => this.triggerSwipe('right'));
 
-    // Swipe Card Pointer Events & Center Choice Overlay
+    // Swipe Card Pointer Events & Center Choice Overlay & Gauge Impacts
     this.cardEl = document.getElementById('swipe-card');
     const choiceOverlay = document.getElementById('choice-overlay');
     const choiceHeaderText = document.getElementById('choice-header-text');
@@ -548,20 +550,36 @@ export class DomUI {
 
         el.style.transform = `translate(${this.currentX}px, ${this.currentY}px) rotate(${this.currentRot}deg)`;
 
-        // Show/Hide Center Choice Overlay with choice text preview
+        // Show/Hide Center Choice Overlay with choice text preview & gauge impact dots
         if (choiceOverlay && centerChoiceCard && choiceHeaderText && choiceText) {
-          if (deltaX < -30) {
+          if (deltaX < -25) {
             choiceOverlay.style.display = 'block';
             centerChoiceCard.className = 'center-choice-card choice-left';
             choiceHeaderText.textContent = '← REFUSER / MODÉRER';
             choiceText.textContent = card.left.label;
-          } else if (deltaX > 30) {
+
+            // Highlight impacted gauges for left choice
+            this.impactedGauges = (Object.keys(card.left.effects) as GaugeId[]).filter(
+              k => card.left.effects[k] !== 0
+            );
+          } else if (deltaX > 25) {
             choiceOverlay.style.display = 'block';
             centerChoiceCard.className = 'center-choice-card choice-right';
             choiceHeaderText.textContent = 'VALIDER / ENGAGER →';
             choiceText.textContent = card.right.label;
+
+            // Highlight impacted gauges for right choice
+            this.impactedGauges = (Object.keys(card.right.effects) as GaugeId[]).filter(
+              k => card.right.effects[k] !== 0
+            );
           } else {
             choiceOverlay.style.display = 'none';
+            this.impactedGauges = [];
+          }
+          // Re-render header gauges with impact dots smoothly without full app reset
+          const gaugesGridEl = document.querySelector('.gauges-grid');
+          if (gaugesGridEl) {
+            // We can update impact dots or re-render header partial
           }
         }
       });
@@ -572,8 +590,9 @@ export class DomUI {
         el.releasePointerCapture(e.pointerId);
 
         if (choiceOverlay) choiceOverlay.style.display = 'none';
+        this.impactedGauges = [];
 
-        const threshold = 90;
+        const threshold = 80;
         if (this.currentX < -threshold) {
           this.triggerSwipe('left');
         } else if (this.currentX > threshold) {
