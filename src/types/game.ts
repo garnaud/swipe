@@ -42,7 +42,16 @@ export interface DeckData {
   cards: Card[];
 }
 
-export type GameMode = 'bac_challenge' | 'full_deck' | 'tier_fondamental' | 'tier_auteur' | 'tier_etude_de_cas';
+export type GameMode = 'bac_challenge' | 'full_deck' | 'tier_fondamental' | 'tier_auteur' | 'tier_etude_de_cas' | 'campaign';
+
+export interface CampaignAct {
+  actNumber: number;
+  title: string;
+  subtitle: string;
+  historicalPeriod: string;
+  narrativeIntro: string;
+  cardCount: number;
+}
 
 export interface HistoryEntry {
   card: Card;
@@ -80,4 +89,6 @@ export interface GameState {
     feedback: string;
     effects: Record<GaugeId, number>;
   } | null;
+  campaignAct?: number;
+  showActIntro?: boolean;
 }

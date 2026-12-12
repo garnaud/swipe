@@ -7,7 +7,7 @@ import {
   findEmergencySoupapeCard,
   getCriticalGauges,
   getTierBadge
-} from './gameLogic';
+} from '../engine/gameEngine';
 import type { GaugeId } from '../types/game';
 
 describe('Vérification du dataset de cartes HGGSP', () => {
