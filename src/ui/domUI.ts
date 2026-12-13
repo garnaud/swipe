@@ -497,24 +497,21 @@ export class DomUI {
     choiceHeaderText.innerHTML = isLeft ? '← OPTION A (REFUSER / MODÉRER)' : 'OPTION B (VALIDER / ENGAGER) →';
     choiceText.textContent = choice.label;
 
-    // Afficher les points dans l'overlay
-    effectsRow.innerHTML = (Object.keys(choice.effects) as GaugeId[])
-      .filter(id => choice.effects[id] !== 0)
-      .map(id => {
-        const val = choice.effects[id];
-        const isPos = val > 0;
-        return `<span class="effect-chip ${isPos ? 'chip-positive' : 'chip-negative'}">${isPos ? `+${val}` : `${val}`} ${GAUGE_SHORT_NAMES[id]}</span>`;
-      }).join('');
+    // Ne pas afficher les valeurs numériques exactes dans l'overlay central (incertitude stratégique)
+    effectsRow.innerHTML = '';
 
-    // Afficher les points d'impact sur les jauges de l'en-tête
-    (Object.keys(choice.effects) as GaugeId[]).forEach(id => {
+    // Afficher uniquement les points d'impact sur les jauges de l'en-tête qui bougent
+    const allGaugeIds: GaugeId[] = ['souverainete', 'cooperation', 'cohesion', 'durabilite'];
+    allGaugeIds.forEach(id => {
       const gaugeCard = document.getElementById(`gauge-card-${id}`);
       if (!gaugeCard) return;
       const iconContainer = gaugeCard.querySelector('.gauge-icon-container');
       if (!iconContainer) return;
 
       const existingDot = iconContainer.querySelector('.gauge-impact-dot');
-      if (choice.effects[id] !== 0) {
+      const hasImpact = choice.effects[id] && choice.effects[id] !== 0;
+
+      if (hasImpact) {
         if (!existingDot) {
           const dot = document.createElement('div');
           dot.className = 'gauge-impact-dot';
