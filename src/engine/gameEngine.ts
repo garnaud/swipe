@@ -267,6 +267,8 @@ export class GameEngine {
       targetTurns,
       mode,
       lastFeedback: null,
+      isExplaining: false,
+      explainedChoice: null,
       campaignAct: mode === 'campaign' ? 1 : undefined,
       showActIntro: mode === 'campaign'
     };
@@ -297,7 +299,7 @@ export class GameEngine {
   }
 
   public makeChoice(direction: 'left' | 'right'): void {
-    if (this.state.isGameOver || this.state.isVictory) return;
+    if (this.state.isGameOver || this.state.isVictory || this.state.isExplaining) return;
     const currentCard = this.state.deck[this.state.currentCardIndex];
     if (!currentCard) return;
 
@@ -327,28 +329,55 @@ export class GameEngine {
       effects: choice.effects
     };
 
+    // Transition to explanation phase on card
+    this.state.isExplaining = true;
+    this.state.explainedChoice = {
+      direction,
+      label: choice.label,
+      feedback: choice.feedback,
+      effects: choice.effects
+    };
+
+    this.notify();
+  }
+
+  public continueNext(): void {
+    if (!this.state.isExplaining) return;
+
     // Check Game Over
-    const gameOverInfo = checkGameOver(newGauges);
+    const gameOverInfo = checkGameOver(this.state.gauges);
     if (gameOverInfo) {
+      this.state.isExplaining = false;
+      this.state.explainedChoice = null;
       this.state.isGameOver = true;
       this.state.gameOverInfo = gameOverInfo;
       this.notify();
       return;
     }
 
-    // Check Dynamic Emergency Soupape insertion if critical gauge
-    const criticals = getCriticalGauges(newGauges);
+    // Check Victory
+    if (this.state.turnCount >= this.state.targetTurns || this.state.currentCardIndex + 1 >= this.state.deck.length) {
+      this.state.isExplaining = false;
+      this.state.explainedChoice = null;
+      this.state.isVictory = true;
+      this.notify();
+      return;
+    }
+
+    // Dynamic Emergency Soupape insertion if critical gauge
+    const criticals = getCriticalGauges(this.state.gauges);
     if (criticals.length > 0 && Math.random() < 0.6) {
       const usedIds = new Set(this.state.history.map(h => h.card.id));
       const soupape = findEmergencySoupapeCard(criticals[0], usedIds);
       if (soupape) {
-        // Insert soupape card right after current index
         this.state.deck.splice(this.state.currentCardIndex + 1, 0, soupape);
       }
     }
 
-    // Check Victory or Next Card
+    // Advance to next card
     this.state.currentCardIndex += 1;
+    this.state.isExplaining = false;
+    this.state.explainedChoice = null;
 
     // Check Campaign Act progression
     if (this.state.mode === 'campaign') {
@@ -357,10 +386,6 @@ export class GameEngine {
         this.state.campaignAct = nextAct;
         this.state.showActIntro = true;
       }
-    }
-
-    if (this.state.currentCardIndex >= this.state.deck.length || this.state.turnCount >= this.state.targetTurns) {
-      this.state.isVictory = true;
     }
 
     this.notify();

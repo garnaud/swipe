@@ -1,6 +1,14 @@
 import { GameEngine, getTierBadge, CAMPAIGN_ACTS } from '../engine/gameEngine';
 import { NOTIONS_GLOSSARY, type NotionDefinition } from '../data/notionsGlossary';
+import { soundManager } from '../utils/audio';
 import type { GameState, GaugeId, Card, GameMode } from '../types/game';
+
+const GAUGE_SHORT_NAMES: Record<GaugeId, string> = {
+  souverainete: 'Souveraineté',
+  cooperation: 'Coopération',
+  cohesion: 'Cohésion',
+  durabilite: 'Ressources'
+};
 
 export class DomUI {
   private engine: GameEngine;
@@ -10,11 +18,10 @@ export class DomUI {
   // UI state for dragging
   private isDragging = false;
   private startX = 0;
+  private startY = 0;
   private currentX = 0;
-  private currentY = 0;
-  private currentRot = 0;
   private cardEl: HTMLElement | null = null;
-  private impactedGauges: GaugeId[] = [];
+  private activeDirection: 'left' | 'right' | null = null;
 
   // Active modals state
   private activeModal: 'none' | 'gameover' | 'victory' | 'history' | 'mode' | 'pedagogy' | 'act_intro' | 'notion_detail' = 'none';
@@ -33,14 +40,29 @@ export class DomUI {
   }
 
   private setupGlobalListeners(): void {
-    // Keyboard support (Arrows)
+    // Keyboard support
     window.addEventListener('keydown', (e) => {
       const state = this.engine.getState();
-      if (state.isGameOver || state.isVictory || this.activeModal !== 'none') return;
-      if (e.key === 'ArrowLeft') {
-        this.triggerSwipe('left');
-      } else if (e.key === 'ArrowRight') {
-        this.triggerSwipe('right');
+      if (this.activeModal !== 'none' || state.isGameOver || state.isVictory) return;
+
+      if (state.isExplaining) {
+        if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          this.engine.continueNext();
+        }
+        return;
+      }
+
+      if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+        e.preventDefault();
+        this.triggerChoice('left');
+      } else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+        e.preventDefault();
+        this.triggerChoice('right');
+      } else if (e.key === ' ' || e.key === 'h' || e.key === 'b') {
+        e.preventDefault();
+        this.activeModal = 'pedagogy';
+        this.render(this.engine.getState());
       }
     });
 
@@ -56,22 +78,21 @@ export class DomUI {
     this.unsubscribe();
   }
 
-  private triggerSwipe(direction: 'left' | 'right'): void {
-    if (!this.cardEl) {
-      this.engine.makeChoice(direction);
-      return;
+  private triggerChoice(direction: 'left' | 'right'): void {
+    soundManager.playCardSwipe(direction);
+    this.activeDirection = null;
+
+    if (this.cardEl) {
+      const flyX = direction === 'left' ? -500 : 500;
+      const flyRot = direction === 'left' ? -35 : 35;
+      this.cardEl.style.transition = 'transform 0.3s ease-out, opacity 0.3s ease-out';
+      this.cardEl.style.transform = `translate3d(${flyX}px, 0px, 0) rotate(${flyRot}deg)`;
+      this.cardEl.style.opacity = '0';
     }
 
-    const flyX = direction === 'left' ? -500 : 500;
-    const flyRot = direction === 'left' ? -35 : 35;
-    this.cardEl.style.transition = 'transform 0.35s ease-out, opacity 0.35s ease-out';
-    this.cardEl.style.transform = `translate(${flyX}px, ${this.currentY}px) rotate(${flyRot}deg)`;
-    this.cardEl.style.opacity = '0';
-
     setTimeout(() => {
-      this.impactedGauges = [];
       this.engine.makeChoice(direction);
-    }, 300);
+    }, 280);
   }
 
   private render(state: GameState): void {
@@ -79,8 +100,7 @@ export class DomUI {
       <div class="game-app-container">
         <div class="game-card-screen">
           ${this.renderHeader(state)}
-          ${this.renderFeedbackBanner(state)}
-          ${this.renderCardArea(state)}
+          ${this.renderCardArena(state)}
           ${this.renderFooter(state)}
           ${this.renderModals(state)}
         </div>
@@ -92,11 +112,16 @@ export class DomUI {
 
   private renderHeader(state: GameState): string {
     const gauges = state.gauges;
+    const currentCard = state.deck[state.currentCardIndex];
+    const previewEffects = this.activeDirection && currentCard
+      ? (this.activeDirection === 'left' ? currentCard.left.effects : currentCard.right.effects)
+      : null;
+
     const gaugeConfig: Array<{ id: GaugeId; label: string; icon: string }> = [
       { id: 'souverainete', label: 'Souveraineté', icon: '🛡️' },
       { id: 'cooperation', label: 'Coopération', icon: '🌐' },
       { id: 'cohesion', label: 'Cohésion', icon: '⚖️' },
-      { id: 'durabilite', label: 'Durabilité', icon: '🌿' }
+      { id: 'durabilite', label: 'Ressources', icon: '🌿' }
     ];
 
     return `
@@ -118,9 +143,10 @@ export class DomUI {
             const isCritical = val <= 20 || val >= 80;
             const isExtreme = val <= 10 || val >= 90;
             const cardClass = isExtreme ? 'gauge-extreme' : (isCritical ? 'gauge-critical' : '');
-            const hasImpact = this.impactedGauges.includes(g.id);
+            const hasImpact = previewEffects && previewEffects[g.id] !== 0;
+
             return `
-              <div class="gauge-card ${cardClass}">
+              <div class="gauge-card ${cardClass}" id="gauge-card-${g.id}">
                 <div class="gauge-icon-container">
                   <span>${g.icon}</span>
                   ${hasImpact ? '<div class="gauge-impact-dot"></div>' : ''}
@@ -158,20 +184,7 @@ export class DomUI {
     return 'var(--green-accent)';
   }
 
-  private renderFeedbackBanner(state: GameState): string {
-    if (!state.lastFeedback) return '';
-    return `
-      <div class="feedback-toast">
-        <div class="feedback-toast-header">
-          <span class="feedback-speaker-tag">🗣️ ${state.lastFeedback.speaker}</span>
-          <span class="feedback-choice-label">« ${state.lastFeedback.choiceLabel} »</span>
-        </div>
-        <div class="feedback-text">${state.lastFeedback.feedback}</div>
-      </div>
-    `;
-  }
-
-  private renderCardArea(state: GameState): string {
+  private renderCardArena(state: GameState): string {
     if (state.isGameOver || state.isVictory) {
       return `<div class="card-empty-state" style="text-align: center; padding: 40px; color: var(--text-muted);">Partie terminée. Consultez les résultats.</div>`;
     }
@@ -183,14 +196,70 @@ export class DomUI {
 
     const badge = getTierBadge(card.tier);
 
+    // Si on est en phase d'explication après réponse
+    if (state.isExplaining && state.explainedChoice) {
+      const choice = state.explainedChoice;
+      const isLeft = choice.direction === 'left';
+      return `
+        <main class="game-arena">
+          <div class="card-stack-container">
+            <div class="swipe-card-wrapper is-top card-explaining" id="explanation-card" style="touch-action: none; cursor: pointer;">
+              <div class="swipe-card-inner explanation-card-inner">
+                <div class="card-header">
+                  <span class="explanation-badge">
+                    <span>✨</span>
+                    <span>Conséquence Géopolitique</span>
+                  </span>
+                  <button type="button" class="memo-button" id="btn-card-pedagogy" title="Fiche Bac">
+                    <span>📚 Fiche Bac</span>
+                  </button>
+                </div>
+
+                <div class="explanation-decision-box" style="margin: 12px 0 8px;">
+                  <span class="decision-lead" style="font-size: 0.72rem; color: var(--gold-primary); text-transform: uppercase; font-weight: 700;">
+                    ${isLeft ? '← Option A (Gauche)' : 'Option B (Droite) →'} :
+                  </span>
+                  <p class="decision-title" style="font-size: 1rem; font-weight: 700; color: #ffffff; margin-top: 2px;">« ${choice.label} »</p>
+                </div>
+
+                <div class="explanation-body-box" style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 8px 4px;">
+                  <p class="explanation-text" style="font-size: 0.95rem; line-height: 1.5; color: #e2e8f0; text-align: center;">${choice.feedback}</p>
+                </div>
+
+                <div class="explanation-effects-summary" style="display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin: 10px 0;">
+                  ${(Object.keys(choice.effects) as GaugeId[])
+                    .filter(id => choice.effects[id] !== 0)
+                    .map(id => {
+                      const val = choice.effects[id];
+                      const isPos = val > 0;
+                      return `
+                        <span class="effect-chip ${isPos ? 'chip-positive' : 'chip-negative'}">
+                          ${isPos ? `+${val}` : `${val}`} ${GAUGE_SHORT_NAMES[id]}
+                        </span>
+                      `;
+                    }).join('')}
+                </div>
+
+                <div class="continue-prompt-bar" style="display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px; background: rgba(255, 255, 255, 0.05); border-radius: var(--radius-sm); font-size: 0.75rem; color: var(--gold-primary); font-weight: 600;">
+                  <span>Cliquez n'importe où pour continuer</span>
+                  <span style="font-size: 14px;">➔</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      `;
+    }
+
+    // Face Normale (Dilemme / Question)
     return `
       <main class="game-arena">
         <div class="card-stack-container">
-          <div class="swipe-card-wrapper is-top" id="swipe-card" tabindex="0">
+          <div class="swipe-card-wrapper is-top" id="swipe-card" tabindex="0" style="touch-action: none;">
             <div class="swipe-card-inner">
               <div class="card-header">
                 <span class="tier-tag ${badge.className}">${badge.icon} ${badge.label}</span>
-                <button class="memo-button" id="btn-card-pedagogy">📚 Fiche Bac</button>
+                <button type="button" class="memo-button" id="btn-card-pedagogy">📚 Fiche Bac</button>
               </div>
               <div class="speaker-section">
                 <div class="speaker-avatar">🏛️</div>
@@ -209,20 +278,21 @@ export class DomUI {
           </div>
         </div>
 
-        <!-- Center Choice Overlay -->
-        <div class="center-choice-overlay-container" id="choice-overlay" style="display: none;">
+        <!-- Overlay Central Fixe lors du Swipe (Stationnaire avec points et texte) -->
+        <div class="center-choice-overlay-container" id="choice-overlay" style="display: none;" aria-live="polite">
           <div class="center-choice-card" id="center-choice-card-inner">
-            <div class="center-choice-header" id="center-choice-header-text">REFUSER</div>
-            <div class="center-choice-text" id="center-choice-text">Libellé du choix</div>
+            <div class="center-choice-header" id="center-choice-header-text">OPTION A</div>
+            <p class="center-choice-text" id="center-choice-text">Texte du choix...</p>
+            <div class="center-choice-effects-row" id="center-choice-effects-row"></div>
           </div>
         </div>
       </main>
 
       <div class="quick-actions-bar">
-        <button class="quick-action-btn btn-left" id="btn-choice-left" title="${card.left.label}">
+        <button type="button" class="quick-action-btn btn-left" id="btn-choice-left" title="Choisir l'option gauche">
           <span class="action-label">← ${card.left.label}</span>
         </button>
-        <button class="quick-action-btn btn-right" id="btn-choice-right" title="${card.right.label}">
+        <button type="button" class="quick-action-btn btn-right" id="btn-choice-right" title="Choisir l'option droite">
           <span class="action-label">${card.right.label} →</span>
         </button>
       </div>
@@ -230,7 +300,9 @@ export class DomUI {
   }
 
   private renderFooter(state: GameState): string {
-    if (state.lastFeedback) return '';
+    if (state.isExplaining) {
+      return `<footer class="game-footer" style="text-align: center; font-size: 0.72rem; color: var(--gold-primary); margin-top: 4px;">Cliquez sur la carte ou appuyez sur Espace pour continuer</footer>`;
+    }
     return `<footer class="game-footer" style="text-align: center; font-size: 0.7rem; color: var(--text-dim); margin-top: 4px;">Glissez la carte ou utilisez les boutons / flèches du clavier</footer>`;
   }
 
@@ -401,6 +473,59 @@ export class DomUI {
     `;
   }
 
+  private updatePreviewUI(direction: 'left' | 'right' | null, card: Card): void {
+    const choiceOverlay = document.getElementById('choice-overlay');
+    const choiceHeaderText = document.getElementById('center-choice-header-text');
+    const choiceText = document.getElementById('center-choice-text');
+    const centerChoiceCard = document.getElementById('center-choice-card-inner');
+    const effectsRow = document.getElementById('center-choice-effects-row');
+
+    if (!choiceOverlay || !centerChoiceCard || !choiceHeaderText || !choiceText || !effectsRow) return;
+
+    if (!direction) {
+      choiceOverlay.style.display = 'none';
+      // Supprimer les impact dots
+      document.querySelectorAll('.gauge-impact-dot').forEach(dot => dot.remove());
+      return;
+    }
+
+    const choice = direction === 'left' ? card.left : card.right;
+    const isLeft = direction === 'left';
+
+    choiceOverlay.style.display = 'block';
+    centerChoiceCard.className = `center-choice-card choice-${direction}`;
+    choiceHeaderText.innerHTML = isLeft ? '← OPTION A (REFUSER / MODÉRER)' : 'OPTION B (VALIDER / ENGAGER) →';
+    choiceText.textContent = choice.label;
+
+    // Afficher les points dans l'overlay
+    effectsRow.innerHTML = (Object.keys(choice.effects) as GaugeId[])
+      .filter(id => choice.effects[id] !== 0)
+      .map(id => {
+        const val = choice.effects[id];
+        const isPos = val > 0;
+        return `<span class="effect-chip ${isPos ? 'chip-positive' : 'chip-negative'}">${isPos ? `+${val}` : `${val}`} ${GAUGE_SHORT_NAMES[id]}</span>`;
+      }).join('');
+
+    // Afficher les points d'impact sur les jauges de l'en-tête
+    (Object.keys(choice.effects) as GaugeId[]).forEach(id => {
+      const gaugeCard = document.getElementById(`gauge-card-${id}`);
+      if (!gaugeCard) return;
+      const iconContainer = gaugeCard.querySelector('.gauge-icon-container');
+      if (!iconContainer) return;
+
+      const existingDot = iconContainer.querySelector('.gauge-impact-dot');
+      if (choice.effects[id] !== 0) {
+        if (!existingDot) {
+          const dot = document.createElement('div');
+          dot.className = 'gauge-impact-dot';
+          iconContainer.appendChild(dot);
+        }
+      } else {
+        if (existingDot) existingDot.remove();
+      }
+    });
+  }
+
   private bindEvents(state: GameState): void {
     // Mode button
     const btnMode = document.getElementById('btn-mode-select');
@@ -423,7 +548,8 @@ export class DomUI {
     // Pedagogy buttons
     const btnPedagogy = document.getElementById('btn-pedagogy');
     const btnCardPedagogy = document.getElementById('btn-card-pedagogy');
-    const openPedagogy = () => {
+    const openPedagogy = (e: Event) => {
+      e.stopPropagation();
       this.activeModal = 'pedagogy';
       this.render(this.engine.getState());
     };
@@ -515,97 +641,105 @@ export class DomUI {
       });
     });
 
-    // Choice buttons
+    // En phase d'explication : clic n'importe où sur la carte passe à la suite
+    const explanationCard = document.getElementById('explanation-card');
+    if (explanationCard) {
+      explanationCard.addEventListener('click', () => {
+        this.engine.continueNext();
+      });
+      return;
+    }
+
+    // Quick action buttons under card
     const btnLeft = document.getElementById('btn-choice-left');
     const btnRight = document.getElementById('btn-choice-right');
-    if (btnLeft) btnLeft.addEventListener('click', () => this.triggerSwipe('left'));
-    if (btnRight) btnRight.addEventListener('click', () => this.triggerSwipe('right'));
+    if (btnLeft && currentCard) {
+      btnLeft.addEventListener('click', () => this.triggerChoice('left'));
+      btnLeft.addEventListener('mouseenter', () => this.updatePreviewUI('left', currentCard));
+      btnLeft.addEventListener('mouseleave', () => this.updatePreviewUI(null, currentCard));
+    }
+    if (btnRight && currentCard) {
+      btnRight.addEventListener('click', () => this.triggerChoice('right'));
+      btnRight.addEventListener('mouseenter', () => this.updatePreviewUI('right', currentCard));
+      btnRight.addEventListener('mouseleave', () => this.updatePreviewUI(null, currentCard));
+    }
 
-    // Swipe Card Pointer Events & Center Choice Overlay & Gauge Impacts
+    // Swipe Card Pointer Events (Tactile & Souris)
     this.cardEl = document.getElementById('swipe-card');
-    const choiceOverlay = document.getElementById('choice-overlay');
-    const choiceHeaderText = document.getElementById('choice-header-text');
-    const choiceText = document.getElementById('choice-text');
-    const centerChoiceCard = document.getElementById('center-choice-card-inner');
 
-    const card: Card | undefined = state.deck[state.currentCardIndex];
-
-    if (this.cardEl && card && !state.isGameOver && !state.isVictory) {
+    if (this.cardEl && currentCard && !state.isGameOver && !state.isVictory && !state.isExplaining) {
       const el = this.cardEl;
 
-      el.addEventListener('pointerdown', (e: PointerEvent) => {
+      const onPointerDown = (e: PointerEvent) => {
+        // Ignorer clic sur bouton fiche bac
+        if ((e.target as HTMLElement).closest('.memo-button') || (e.target as HTMLElement).closest('.clickable-notion')) {
+          return;
+        }
+
         this.isDragging = true;
         this.startX = e.clientX;
-        el.setPointerCapture(e.pointerId);
+        this.startY = e.clientY;
+        this.currentX = 0;
+
+        try {
+          el.setPointerCapture(e.pointerId);
+        } catch {}
+
         el.style.transition = 'none';
-      });
+        soundManager.playCardMove();
+      };
 
-      el.addEventListener('pointermove', (e: PointerEvent) => {
+      const onPointerMove = (e: PointerEvent) => {
         if (!this.isDragging) return;
+
         const deltaX = e.clientX - this.startX;
-        const deltaY = e.clientY - (e as any).clientY || 0;
+        const deltaY = (e.clientY - this.startY) * 0.25;
         this.currentX = deltaX;
-        this.currentY = deltaY;
-        this.currentRot = deltaX * 0.08;
+        const rot = deltaX * 0.07;
 
-        el.style.transform = `translate(${this.currentX}px, ${this.currentY}px) rotate(${this.currentRot}deg)`;
+        el.style.transform = `translate3d(${deltaX}px, ${deltaY}px, 0) rotate(${rot}deg)`;
 
-        // Show/Hide Center Choice Overlay with choice text preview & gauge impact dots
-        if (choiceOverlay && centerChoiceCard && choiceHeaderText && choiceText) {
-          if (deltaX < -25) {
-            choiceOverlay.style.display = 'block';
-            centerChoiceCard.className = 'center-choice-card choice-left';
-            choiceHeaderText.textContent = '← REFUSER / MODÉRER';
-            choiceText.textContent = card.left.label;
-
-            // Highlight impacted gauges for left choice
-            this.impactedGauges = (Object.keys(card.left.effects) as GaugeId[]).filter(
-              k => card.left.effects[k] !== 0
-            );
-          } else if (deltaX > 25) {
-            choiceOverlay.style.display = 'block';
-            centerChoiceCard.className = 'center-choice-card choice-right';
-            choiceHeaderText.textContent = 'VALIDER / ENGAGER →';
-            choiceText.textContent = card.right.label;
-
-            // Highlight impacted gauges for right choice
-            this.impactedGauges = (Object.keys(card.right.effects) as GaugeId[]).filter(
-              k => card.right.effects[k] !== 0
-            );
-          } else {
-            choiceOverlay.style.display = 'none';
-            this.impactedGauges = [];
-          }
-          // Re-render header gauges with impact dots smoothly without full app reset
-          const gaugesGridEl = document.querySelector('.gauges-grid');
-          if (gaugesGridEl) {
-            // We can update impact dots or re-render header partial
-          }
+        // Mise à jour de l'overlay central stationnaire et des points d'impact
+        if (deltaX < -25) {
+          this.activeDirection = 'left';
+          this.updatePreviewUI('left', currentCard);
+        } else if (deltaX > 25) {
+          this.activeDirection = 'right';
+          this.updatePreviewUI('right', currentCard);
+        } else {
+          this.activeDirection = null;
+          this.updatePreviewUI(null, currentCard);
         }
-      });
+      };
 
-      el.addEventListener('pointerup', (e: PointerEvent) => {
+      const onPointerUp = (e: PointerEvent) => {
         if (!this.isDragging) return;
         this.isDragging = false;
-        el.releasePointerCapture(e.pointerId);
 
-        if (choiceOverlay) choiceOverlay.style.display = 'none';
-        this.impactedGauges = [];
+        try {
+          el.releasePointerCapture(e.pointerId);
+        } catch {}
+
+        this.updatePreviewUI(null, currentCard);
 
         const threshold = 80;
         if (this.currentX < -threshold) {
-          this.triggerSwipe('left');
+          this.triggerChoice('left');
         } else if (this.currentX > threshold) {
-          this.triggerSwipe('right');
+          this.triggerChoice('right');
         } else {
-          // Snap back with smooth transition
-          el.style.transition = 'transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
-          el.style.transform = 'translate(0px, 0px) rotate(0deg)';
+          // Retour fluide au centre
+          el.style.transition = 'transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.2)';
+          el.style.transform = 'translate3d(0px, 0px, 0) rotate(0deg)';
         }
+
         this.currentX = 0;
-        this.currentY = 0;
-        this.currentRot = 0;
-      });
+      };
+
+      el.addEventListener('pointerdown', onPointerDown);
+      el.addEventListener('pointermove', onPointerMove);
+      el.addEventListener('pointerup', onPointerUp);
+      el.addEventListener('pointercancel', onPointerUp);
     }
   }
 }

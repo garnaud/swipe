@@ -89,6 +89,13 @@ export interface GameState {
     feedback: string;
     effects: Record<GaugeId, number>;
   } | null;
+  isExplaining?: boolean;
+  explainedChoice?: {
+    direction: 'left' | 'right';
+    label: string;
+    feedback: string;
+    effects: Record<GaugeId, number>;
+  } | null;
   campaignAct?: number;
   showActIntro?: boolean;
 }
